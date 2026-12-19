@@ -51,6 +51,34 @@
   }
 
   /* =========================================================================
+     2B. INTERACTIVE 3D HEADER MEDALLION (Real-Time Tilt + 360° Coin Spin)
+     ========================================================================= */
+  const brandMark = document.getElementById('brand-mark');
+  const brandMedallion = document.getElementById('brand-medallion');
+  if (brandMark && brandMedallion) {
+    if (hasFinePointer && !prefersReducedMotion) {
+      brandMark.addEventListener('pointermove', (e) => {
+        const r = brandMedallion.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 70));
+        const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 70));
+        brandMedallion.style.transform = `rotateX(${(-dy * 22).toFixed(1)}deg) rotateY(${(dx * 22).toFixed(1)}deg)`;
+      });
+      brandMark.addEventListener('pointerleave', () => {
+        brandMedallion.style.transform = '';
+      });
+    }
+    brandMark.addEventListener('click', () => {
+      if (prefersReducedMotion) return;
+      brandMedallion.classList.remove('is-spinning');
+      void brandMedallion.offsetWidth;
+      brandMedallion.classList.add('is-spinning');
+      setTimeout(() => brandMedallion.classList.remove('is-spinning'), 820);
+    });
+  }
+
+  /* =========================================================================
      3. MOBILE NAVIGATION DRAWER & SCROLL-SPY
      ========================================================================= */
   const menuToggle = document.querySelector('.menu-toggle');
