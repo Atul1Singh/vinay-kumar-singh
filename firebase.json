@@ -7,8 +7,10 @@
       "firebase.json",
       ".firebaserc",
       ".nojekyll",
+      ".gitignore",
       "vercel.json",
       ".git/**",
+      ".firebase/**",
       "**/.*",
       "**/node_modules/**"
     ],
