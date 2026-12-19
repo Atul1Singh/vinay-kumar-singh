@@ -1,8 +1,12 @@
 {
   "hosting": {
     "public": ".",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
+      ".firebaserc",
+      ".nojekyll",
       "vercel.json",
       "**/.*",
       "**/node_modules/**"

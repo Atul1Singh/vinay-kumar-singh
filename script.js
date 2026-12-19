@@ -896,7 +896,7 @@
       'TITLE:Product Head - Digital Lending (FIRSTmoney) & P&L',
       'EMAIL;TYPE=PREF,INTERNET:vinaysingh151291@gmail.com',
       'ADR;TYPE=WORK:;;Mumbai;Maharashtra;;India',
-      'URL:https://atul1singh.github.io/vinay-kumar-singh/',
+      'URL:https://vinaykumarsingh.web.app/',
       'X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/vinaysinghindia/',
       'NOTE:Product Head - Digital Lending (FIRSTmoney) at IDFC FIRST Bank. Ex-Aditya Birla Finance. Co-founding team member, Kissht. IDFC #ACE Game Changer & CMO Asia Top 50 Financial Services.',
       'END:VCARD'
