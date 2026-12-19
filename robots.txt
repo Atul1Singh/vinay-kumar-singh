@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atul1singh.github.io/vinay-kumar-singh/sitemap.xml

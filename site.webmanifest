@@ -1,0 +1,16 @@
+{
+  "name": "Vinay Kumar Singh — Product Head, Digital Lending (FIRSTmoney)",
+  "short_name": "Vinay Kumar Singh",
+  "description": "Official personal website of Vinay Kumar Singh, Product Head of Digital Lending (FIRSTmoney) & P&L at IDFC FIRST Bank.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06090F",
+  "theme_color": "#06090F",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

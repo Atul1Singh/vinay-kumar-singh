@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2CC"/>
+      <stop offset="50%" stop-color="#E2B86B"/>
+      <stop offset="100%" stop-color="#9E6F25"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E1726"/>
+      <stop offset="100%" stop-color="#05080F"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="24" stroke="url(#gold)" stroke-width="1.2" stroke-dasharray="14 6 22 6" opacity="0.65"/>
+  <ellipse cx="32" cy="32" rx="25" ry="9.5" transform="rotate(-32 32 32)" stroke="url(#gold)" stroke-width="0.9" opacity="0.45"/>
+  <path d="M 19 22 L 32 48 L 45 22" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24.5 22 L 32 37 L 39.5 22" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+  <path d="M 32 8 L 35 12.2 L 32 16.4 L 29 12.2 Z" fill="#D9455A"/>
+</svg>
