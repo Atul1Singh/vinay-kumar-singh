@@ -8,6 +8,7 @@
       ".firebaserc",
       ".nojekyll",
       "vercel.json",
+      ".git/**",
       "**/.*",
       "**/node_modules/**"
     ],

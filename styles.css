@@ -1817,6 +1817,98 @@ button {
   line-height: 1.35;
 }
 
+/* Executive Quick Brief / FAQ */
+.exec-faq {
+  margin-top: 3.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.exec-faq-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.16;
+  color: var(--ink-primary);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-item {
+  border-radius: 16px;
+  background: rgba(14, 21, 33, 0.72);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem 1.25rem;
+  transition: border-color 220ms ease;
+}
+
+.faq-item[open] {
+  border-color: var(--border-gold);
+  background: rgba(16, 24, 38, 0.9);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+  background: rgba(226, 184, 107, 0.16);
+}
+
+.faq-item p {
+  margin: 0.8rem 0 0;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.faq-item p a {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .exec-faq {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================================================
    SECTION 7: INTERACTIVE 3D FLIP-ABLE SOVEREIGN METAL EXECUTIVE CARD
    ========================================================================== */
