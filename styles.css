@@ -198,77 +198,38 @@ button {
 
 .medallion-halo {
   position: absolute;
-  inset: -3px;
+  inset: 2px;
   border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(246, 217, 154, 0.85) 0deg,
-    rgba(226, 184, 107, 0.12) 110deg,
-    rgba(184, 41, 61, 0.72) 200deg,
-    rgba(226, 184, 107, 0.1) 290deg,
-    rgba(246, 217, 154, 0.85) 360deg
-  );
-  opacity: 0.58;
-  filter: blur(2.5px);
-  animation: medallionOrbit 7s linear infinite;
-  transition: opacity 280ms ease, filter 280ms ease, inset 280ms ease;
+  background: radial-gradient(circle, rgba(246, 217, 154, 0.38) 0%, rgba(226, 184, 107, 0.08) 55%, transparent 75%);
+  opacity: 0.55;
+  filter: blur(8px);
+  transition: opacity 280ms ease, transform 320ms var(--ease-out);
 }
 
 .brand-mark:hover .medallion-halo {
-  inset: -5px;
-  opacity: 0.95;
-  filter: blur(4px);
-  animation-duration: 2.6s;
-}
-
-@keyframes medallionOrbit {
-  to { transform: rotate(360deg); }
+  opacity: 1;
+  transform: scale(1.28);
 }
 
 .medallion-disc {
   position: relative;
   width: 46px;
   height: 46px;
-  border-radius: 50%;
-  overflow: hidden;
   display: grid;
   place-items: center;
-  box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.7),
-    0 0 16px rgba(226, 184, 107, 0.25);
-  transition: transform 420ms var(--ease-spring), box-shadow 300ms ease;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 10px rgba(226, 184, 107, 0.22));
+  transition: transform 420ms var(--ease-spring), filter 300ms ease;
 }
 
 .brand-mark:hover .medallion-disc {
-  transform: scale(1.09);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.8),
-    0 0 26px rgba(226, 184, 107, 0.52);
+  transform: scale(1.12) translateY(-1px);
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(246, 217, 154, 0.52));
 }
 
 .medallion-disc img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.medallion-sweep {
-  position: absolute;
-  inset: -40%;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(255, 246, 214, 0.65) 50%,
-    transparent 65%
-  );
-  transform: translateX(-140%) rotate(15deg);
-  transition: transform 680ms var(--ease-out);
-  pointer-events: none;
-}
-
-.brand-mark:hover .medallion-sweep {
-  transform: translateX(140%) rotate(15deg);
+  object-fit: contain;
 }
 
 .brand-medallion.is-spinning .medallion-disc {
@@ -2308,19 +2269,16 @@ button {
 .metal-seal {
   width: 54px;
   height: 54px;
-  border-radius: 50%;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 12px rgba(226, 184, 107, 0.28));
   flex-shrink: 0;
 }
 
 .metal-seal img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
+  object-fit: contain;
 }
 
 .flip-trigger {
