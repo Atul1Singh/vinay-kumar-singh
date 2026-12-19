@@ -1,4 +1,20 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# AI & Search Profile Summary: https://vinaykumarsingh.web.app/llms.txt
 Sitemap: https://vinaykumarsingh.web.app/sitemap.xml

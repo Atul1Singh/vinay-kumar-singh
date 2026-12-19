@@ -46,6 +46,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Preload Critical Styles & Hero LCP Portrait for Sub-Second Core Web Vitals -->
+  <link rel="preload" as="style" href="styles.css" />
+  <link rel="preload" as="image" href="assets/photos/vinay-studio-hero.webp" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Structured Data: ProfilePage, Person & WebSite (Google Knowledge Graph Ready) -->
@@ -74,7 +77,7 @@
           "mainEntity": { "@id": "https://vinaykumarsingh.web.app/#person" },
           "primaryImageOfPage": {
             "@type": "ImageObject",
-            "url": "https://vinaykumarsingh.web.app/assets/photos/vinay-studio-hero.jpg",
+            "url": "https://vinaykumarsingh.web.app/assets/photos/vinay-studio-hero.webp",
             "width": 864,
             "height": 1152
           }
@@ -98,7 +101,7 @@
           "url": "https://vinaykumarsingh.web.app/",
           "image": {
             "@type": "ImageObject",
-            "url": "https://vinaykumarsingh.web.app/assets/photos/vinay-studio-hero.jpg",
+            "url": "https://vinaykumarsingh.web.app/assets/photos/vinay-studio-hero.webp",
             "width": 864,
             "height": 1152
           },
@@ -318,7 +321,7 @@
       <div class="container hero-stage">
         <div class="hero-copy">
           <div class="live-org-pill">
-            <img src="assets/logos/idfc-first-bank.jpg" alt="" width="24" height="24" class="org-pill-logo" />
+            <img src="assets/logos/idfc-first-bank.webp" alt="" width="24" height="24" class="org-pill-logo" />
             <span>Product Head, FIRSTmoney &amp; P&amp;L · IDFC FIRST Bank</span>
           </div>
 
@@ -340,23 +343,23 @@
           <!-- Real Institutional Pedigree Strip -->
           <div class="pedigree-strip" aria-label="Organizations and credentials">
             <div class="pedigree-chip">
-              <img src="assets/logos/idfc-first-bank.jpg" alt="IDFC FIRST Bank" width="26" height="26" />
+              <img src="assets/logos/idfc-first-bank.webp" alt="IDFC FIRST Bank" width="26" height="26" />
               <span>IDFC FIRST Bank</span>
             </div>
             <div class="pedigree-chip">
-              <img src="assets/logos/aditya-birla-finance.jpg" alt="Aditya Birla Finance" width="26" height="26" />
+              <img src="assets/logos/aditya-birla-finance.webp" alt="Aditya Birla Finance" width="26" height="26" />
               <span>Aditya Birla Capital</span>
             </div>
             <div class="pedigree-chip">
-              <img src="assets/logos/kissht.jpg" alt="Kissht" width="26" height="26" />
+              <img src="assets/logos/kissht.webp" alt="Kissht" width="26" height="26" />
               <span>Kissht Co-Founding</span>
             </div>
             <div class="pedigree-chip">
-              <img src="assets/logos/insead.jpg" alt="INSEAD" width="26" height="26" />
+              <img src="assets/logos/insead.webp" alt="INSEAD" width="26" height="26" />
               <span>INSEAD</span>
             </div>
             <div class="pedigree-chip">
-              <img src="assets/logos/indian-army.jpg" alt="Indian Army NCC" width="26" height="26" />
+              <img src="assets/logos/indian-army.webp" alt="Indian Army NCC" width="26" height="26" />
               <span>SUO · NCC BHU</span>
             </div>
           </div>
@@ -368,7 +371,7 @@
             <div class="monolith-halo" aria-hidden="true"></div>
             <div class="monolith-frame">
               <img
-                src="assets/photos/vinay-studio-hero.jpg"
+                src="assets/photos/vinay-studio-hero.webp"
                 alt="Vinay Kumar Singh — Product Head, Digital Lending (FIRSTmoney) at IDFC FIRST Bank"
                 width="864"
                 height="1152"
@@ -434,7 +437,7 @@
         <div class="story-collage" aria-label="Vinay Kumar Singh on stage and leadership moments">
           <figure class="collage-card collage-card--primary" data-tilt data-tilt-max="10" data-lightbox-trigger="cmo-stage">
             <img
-              src="assets/photos/cmo-asia-stage-hd.jpg"
+              src="assets/photos/cmo-asia-stage-hd.webp"
               alt="Vinay Kumar Singh receiving the Top 50 Financial Services Marketing Professional Award on stage in Mumbai"
               width="720"
               height="960"
@@ -448,7 +451,7 @@
 
           <figure class="collage-card collage-card--secondary" data-tilt data-tilt-max="12" data-lightbox-trigger="abfl-stage">
             <img
-              src="assets/photos/abfl-world-dental-show.jpg"
+              src="assets/photos/abfl-world-dental-show.webp"
               alt="Vinay Kumar Singh on stage launching Aditya Birla Finance Easy EMI with Indian Dental Association at BKC"
               width="1280"
               height="956"
@@ -462,7 +465,7 @@
 
           <figure class="collage-card collage-card--seal" data-tilt data-tilt-max="14" data-lightbox-trigger="ace-award">
             <img
-              src="assets/photos/idfc-ace-gamechanger-award.jpg"
+              src="assets/photos/idfc-ace-gamechanger-award.webp"
               alt="IDFC FIRST Bank ACE Game Changer Award Certificate of Appreciation awarded to Vinay Singh"
               width="990"
               height="730"
@@ -495,7 +498,7 @@
         <!-- System Selector Tabs with Real Logos -->
         <div class="system-tabs" role="tablist" aria-label="Flagship lending systems">
           <button class="sys-tab is-active" type="button" role="tab" aria-selected="true" data-system="firstmoney">
-            <img src="assets/logos/idfc-first-bank.jpg" alt="" width="24" height="24" />
+            <img src="assets/logos/idfc-first-bank.webp" alt="" width="24" height="24" />
             <span>
               <strong>FIRSTmoney</strong>
               <small>IDFC FIRST · 2024–Now</small>
@@ -503,7 +506,7 @@
           </button>
 
           <button class="sys-tab" type="button" role="tab" aria-selected="false" data-system="fraud-rail">
-            <img src="assets/logos/idfc-first-bank.jpg" alt="" width="24" height="24" />
+            <img src="assets/logos/idfc-first-bank.webp" alt="" width="24" height="24" />
             <span>
               <strong>Zero-Leakage Rail</strong>
               <small>KYC · DLG · CERSAI</small>
@@ -511,7 +514,7 @@
           </button>
 
           <button class="sys-tab" type="button" role="tab" aria-selected="false" data-system="msme-mf">
-            <img src="assets/logos/idfc-first-bank.jpg" alt="" width="24" height="24" />
+            <img src="assets/logos/idfc-first-bank.webp" alt="" width="24" height="24" />
             <span>
               <strong>MF &amp; MSME Stacks</strong>
               <small>Secured &amp; SME Credit</small>
@@ -519,7 +522,7 @@
           </button>
 
           <button class="sys-tab" type="button" role="tab" aria-selected="false" data-system="abfl">
-            <img src="assets/logos/aditya-birla-finance.jpg" alt="" width="24" height="24" />
+            <img src="assets/logos/aditya-birla-finance.webp" alt="" width="24" height="24" />
             <span>
               <strong>ABFL Cross-Sell P&amp;L</strong>
               <small>Aditya Birla · 2019–21</small>
@@ -527,7 +530,7 @@
           </button>
 
           <button class="sys-tab" type="button" role="tab" aria-selected="false" data-system="kissht">
-            <img src="assets/logos/kissht.jpg" alt="" width="24" height="24" />
+            <img src="assets/logos/kissht.webp" alt="" width="24" height="24" />
             <span>
               <strong>Kissht 2.O &amp; emi-fy</strong>
               <small>POS BNPL &amp; NLP AI</small>
@@ -539,7 +542,7 @@
         <div class="lab-stage" id="lab-stage">
           <div class="lab-3d-viewport" data-tilt data-tilt-max="7">
             <img
-              src="assets/art/sovereign-3d-sculpture.jpg"
+              src="assets/art/sovereign-3d-sculpture.webp"
               alt=""
               width="1344"
               height="756"
@@ -580,7 +583,7 @@
             <figure class="lab-proof-card" id="lab-proof-card" data-tilt data-tilt-max="10">
               <img
                 id="lab-proof-img"
-                src="assets/photos/idfc-ace-gamechanger-award.jpg"
+                src="assets/photos/idfc-ace-gamechanger-award.webp"
                 alt="Verified program milestone proof"
                 width="990"
                 height="730"
@@ -632,12 +635,12 @@
           <!-- 6 Spatial Cards rendered & choreographed in 3D via JS -->
           <article class="cf-card is-active" data-index="0">
             <div class="cf-media">
-              <img src="assets/photos/idfc-ace-gamechanger-award.jpg" alt="IDFC FIRST Bank ACE Award" width="990" height="730" loading="lazy" />
+              <img src="assets/photos/idfc-ace-gamechanger-award.webp" alt="IDFC FIRST Bank ACE Award" width="990" height="730" loading="lazy" />
               <span class="cf-era">Nov 2024 – Present · Mumbai</span>
             </div>
             <div class="cf-body">
               <div class="cf-org">
-                <img src="assets/logos/idfc-first-bank.jpg" alt="IDFC FIRST Bank" width="32" height="32" />
+                <img src="assets/logos/idfc-first-bank.webp" alt="IDFC FIRST Bank" width="32" height="32" />
                 <span>IDFC FIRST Bank</span>
               </div>
               <h3>Product Head — Digital Lending (FIRSTmoney)</h3>
@@ -651,12 +654,12 @@
 
           <article class="cf-card" data-index="1">
             <div class="cf-media">
-              <img src="assets/photos/idfc-ace-gamechanger-award.jpg" alt="IDFC FIRST Bank ACE Game Changer Award Certificate" width="990" height="730" loading="lazy" />
+              <img src="assets/photos/idfc-ace-gamechanger-award.webp" alt="IDFC FIRST Bank ACE Game Changer Award Certificate" width="990" height="730" loading="lazy" />
               <span class="cf-era">Mar 2021 – Nov 2024 · 3 yrs 9 mos</span>
             </div>
             <div class="cf-body">
               <div class="cf-org">
-                <img src="assets/logos/idfc-first-bank.jpg" alt="IDFC FIRST Bank" width="32" height="32" />
+                <img src="assets/logos/idfc-first-bank.webp" alt="IDFC FIRST Bank" width="32" height="32" />
                 <span>IDFC FIRST Bank</span>
               </div>
               <h3>VP &amp; Product Leader — Digital Lending, Consumer Loans</h3>
@@ -671,12 +674,12 @@
 
           <article class="cf-card" data-index="2">
             <div class="cf-media">
-              <img src="assets/photos/abfl-world-dental-show.jpg" alt="Aditya Birla Finance Easy EMI launch on stage at World Dental Show BKC" width="1280" height="956" loading="lazy" />
+              <img src="assets/photos/abfl-world-dental-show.webp" alt="Aditya Birla Finance Easy EMI launch on stage at World Dental Show BKC" width="1280" height="956" loading="lazy" />
               <span class="cf-era">Jul 2019 – Mar 2021 · Mumbai</span>
             </div>
             <div class="cf-body">
               <div class="cf-org">
-                <img src="assets/logos/aditya-birla-finance.jpg" alt="Aditya Birla Finance" width="32" height="32" />
+                <img src="assets/logos/aditya-birla-finance.webp" alt="Aditya Birla Finance" width="32" height="32" />
                 <span>Aditya Birla Finance Limited</span>
               </div>
               <h3>Head — Digital Lending Products &amp; PMO</h3>
@@ -691,12 +694,12 @@
 
           <article class="cf-card" data-index="3">
             <div class="cf-media">
-              <img src="assets/photos/et-now-bfsi-1.jpg" alt="Kissht ET Now World BFSI Awards — Best Lending Tech of the Year and Most Innovative Fintech Product" width="1280" height="682" loading="lazy" />
+              <img src="assets/photos/et-now-bfsi-1.webp" alt="Kissht ET Now World BFSI Awards — Best Lending Tech of the Year and Most Innovative Fintech Product" width="1280" height="682" loading="lazy" />
               <span class="cf-era">Apr 2017 – Jul 2019 · Co-Founding Team</span>
             </div>
             <div class="cf-body">
               <div class="cf-org">
-                <img src="assets/logos/kissht.jpg" alt="Kissht" width="32" height="32" />
+                <img src="assets/logos/kissht.webp" alt="Kissht" width="32" height="32" />
                 <span>Kissht (OnEMI) — Now NSE Listed</span>
               </div>
               <h3>Head — Products &amp; Strategic Tie-ups</h3>
@@ -711,12 +714,12 @@
 
           <article class="cf-card" data-index="4">
             <div class="cf-media">
-              <img src="assets/photos/onemi-team-lunch.jpg" alt="ONEMi.in early co-founding team lunch" width="960" height="720" loading="lazy" />
+              <img src="assets/photos/onemi-team-lunch.webp" alt="ONEMi.in early co-founding team lunch" width="960" height="720" loading="lazy" />
               <span class="cf-era">Aug 2014 – Mar 2017 · Mumbai</span>
             </div>
             <div class="cf-body">
               <div class="cf-org">
-                <img src="assets/logos/kissht.jpg" alt="OnEMI Kissht" width="32" height="32" />
+                <img src="assets/logos/kissht.webp" alt="OnEMI Kissht" width="32" height="32" />
                 <span>OnEMI (Now Kissht)</span>
               </div>
               <h3>Digital Analytics Intern → Manager, Digital Initiatives</h3>
@@ -731,12 +734,12 @@
 
           <article class="cf-card" data-index="5">
             <div class="cf-media">
-              <img src="assets/certificates/major-sl-dar-award.jpg" alt="Banaras Hindu University Major S. L. Dar Silver Medal awarded to SUO Vinay Kumar Singh" width="932" height="1280" loading="lazy" />
+              <img src="assets/certificates/major-sl-dar-award.webp" alt="Banaras Hindu University Major S. L. Dar Silver Medal awarded to SUO Vinay Kumar Singh" width="932" height="1280" loading="lazy" />
               <span class="cf-era">2010 – 2014 · Varanasi &amp; Navi Mumbai</span>
             </div>
             <div class="cf-body">
               <div class="cf-org">
-                <img src="assets/logos/indian-army.jpg" alt="Indian Army NCC" width="32" height="32" />
+                <img src="assets/logos/indian-army.webp" alt="Indian Army NCC" width="32" height="32" />
                 <span>NCC BHU (3 UP Armd Sqn) &amp; NEN E-Leader</span>
               </div>
               <h3>Senior Under Officer &amp; Campus Startup Founder</h3>
@@ -780,7 +783,7 @@
           <!-- 1. FEATURED HERO PLAQUE: IDFC FIRST BANK ACE GAME CHANGER -->
           <article class="vault-card vault-card--wide" data-category="awards certificates" data-tilt data-tilt-max="8" data-lightbox-id="ace-award">
             <div class="vault-img-wrap">
-              <img src="assets/photos/idfc-ace-gamechanger-award.jpg" alt="IDFC FIRST Bank ACE Game Changer Award Certificate awarded to Vinay Singh" width="990" height="730" loading="lazy" />
+              <img src="assets/photos/idfc-ace-gamechanger-award.webp" alt="IDFC FIRST Bank ACE Game Changer Award Certificate awarded to Vinay Singh" width="990" height="730" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">Featured Award</span>
             </div>
@@ -794,7 +797,7 @@
           <!-- 2. CMO ASIA STAGE PRESENTATION -->
           <article class="vault-card" data-category="awards moments" data-tilt data-tilt-max="10" data-lightbox-id="cmo-stage">
             <div class="vault-img-wrap">
-              <img src="assets/photos/cmo-asia-stage-hd.jpg" alt="Vinay Kumar Singh receiving CMO Asia Top 50 Financial Services Marketing Award on stage" width="720" height="960" loading="lazy" />
+              <img src="assets/photos/cmo-asia-stage-hd.webp" alt="Vinay Kumar Singh receiving CMO Asia Top 50 Financial Services Marketing Award on stage" width="720" height="960" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">On Stage · 2018</span>
             </div>
@@ -808,7 +811,7 @@
           <!-- 3. CMO ASIA FRAMED CITATION PLAQUE -->
           <article class="vault-card" data-category="awards certificates" data-tilt data-tilt-max="10" data-lightbox-id="cmo-plaque">
             <div class="vault-img-wrap">
-              <img src="assets/photos/cmo-asia-award-portrait.jpg" alt="Framed CMO Asia Most Influential Financial Services Marketing Professional Citation for Vinay Kumar Singh" width="720" height="960" loading="lazy" />
+              <img src="assets/photos/cmo-asia-award-portrait.webp" alt="Framed CMO Asia Most Influential Financial Services Marketing Professional Citation for Vinay Kumar Singh" width="720" height="960" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">Official Citation</span>
             </div>
@@ -822,7 +825,7 @@
           <!-- 4. ET NOW BFSI AWARDS — KISSHT 2.0 -->
           <article class="vault-card" data-category="awards" data-tilt data-tilt-max="10" data-lightbox-id="et-now-bfsi">
             <div class="vault-img-wrap">
-              <img src="assets/photos/et-now-bfsi-1.jpg" alt="ET Now BFSI Awards — Best Lending Tech of the Year for Kissht Lending OS (Kissht 2.0) and Most Innovative Fintech Product" width="1280" height="682" loading="lazy" />
+              <img src="assets/photos/et-now-bfsi-1.webp" alt="ET Now BFSI Awards — Best Lending Tech of the Year for Kissht Lending OS (Kissht 2.0) and Most Innovative Fintech Product" width="1280" height="682" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">Dual BFSI Winner</span>
             </div>
@@ -836,7 +839,7 @@
           <!-- 5. KISSHT NSE IPO MILESTONE -->
           <article class="vault-card" data-category="awards" data-tilt data-tilt-max="10" data-lightbox-id="kissht-ipo">
             <div class="vault-img-wrap">
-              <img src="assets/photos/kissht-ipo-reflection.jpg" alt="Kissht parent makes NSE market debut with 11.7% listing premium and 926 crore IPO" width="1080" height="1350" loading="lazy" />
+              <img src="assets/photos/kissht-ipo-reflection.webp" alt="Kissht parent makes NSE market debut with 11.7% listing premium and 926 crore IPO" width="1080" height="1350" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">0 → IPO Story</span>
             </div>
@@ -850,7 +853,7 @@
           <!-- 6. CB INSIGHTS TOP 250 FINTECH -->
           <article class="vault-card" data-category="awards" data-tilt data-tilt-max="10" data-lightbox-id="cb-insights">
             <div class="vault-img-wrap">
-              <img src="assets/photos/kissht-cb-insights-250.jpg" alt="Kissht named to CB Insights Top 250 Fintech companies worldwide and Top 15 in Point of Sales lending" width="1280" height="682" loading="lazy" />
+              <img src="assets/photos/kissht-cb-insights-250.webp" alt="Kissht named to CB Insights Top 250 Fintech companies worldwide and Top 15 in Point of Sales lending" width="1280" height="682" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">Global Top 250</span>
             </div>
@@ -864,7 +867,7 @@
           <!-- 7. MAJOR S. L. DAR SILVER MEDAL — BHU -->
           <article class="vault-card" data-category="certificates awards" data-tilt data-tilt-max="10" data-lightbox-id="major-dar">
             <div class="vault-img-wrap">
-              <img src="assets/certificates/major-sl-dar-award.jpg" alt="Banaras Hindu University Major S. L. Dar Silver Medal certificate awarded to SUO Vinay Kumar Singh" width="932" height="1280" loading="lazy" />
+              <img src="assets/certificates/major-sl-dar-award.webp" alt="Banaras Hindu University Major S. L. Dar Silver Medal certificate awarded to SUO Vinay Kumar Singh" width="932" height="1280" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">University Medal</span>
             </div>
@@ -878,7 +881,7 @@
           <!-- 8. MINISTRY OF DEFENCE NCC 'B' CERTIFICATE -->
           <article class="vault-card" data-category="certificates" data-tilt data-tilt-max="10" data-lightbox-id="ncc-b">
             <div class="vault-img-wrap">
-              <img src="assets/certificates/ncc-bc-certificate.jpg" alt="Ministry of Defence Government of India NCC B Certificate with A Grade awarded to SUO Vinay Kumar Singh" width="932" height="1280" loading="lazy" />
+              <img src="assets/certificates/ncc-bc-certificate.webp" alt="Ministry of Defence Government of India NCC B Certificate with A Grade awarded to SUO Vinay Kumar Singh" width="932" height="1280" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">Grade ‘A’ · MoD</span>
             </div>
@@ -892,7 +895,7 @@
           <!-- 9. MINISTRY OF DEFENCE NCC 'C' CERTIFICATE -->
           <article class="vault-card" data-category="certificates" data-tilt data-tilt-max="10" data-lightbox-id="ncc-c">
             <div class="vault-img-wrap">
-              <img src="assets/certificates/ncc-c-certificate.jpg" alt="Ministry of Defence Government of India NCC C Certificate with A Grade awarded to SUO Vinay Kumar Singh" width="349" height="480" loading="lazy" />
+              <img src="assets/certificates/ncc-c-certificate.webp" alt="Ministry of Defence Government of India NCC C Certificate with A Grade awarded to SUO Vinay Kumar Singh" width="349" height="480" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">Grade ‘A’ · 2012</span>
             </div>
@@ -906,7 +909,7 @@
           <!-- 10. INDIAN ARMY ATTACHMENT CAMP -->
           <article class="vault-card" data-category="certificates" data-tilt data-tilt-max="10" data-lightbox-id="army-camp">
             <div class="vault-img-wrap">
-              <img src="assets/certificates/army-attachment-camp.jpg" alt="Indian Army Attachment Camp Certificate at 84 Armoured Regiment Kanpur" width="349" height="480" loading="lazy" />
+              <img src="assets/certificates/army-attachment-camp.webp" alt="Indian Army Attachment Camp Certificate at 84 Armoured Regiment Kanpur" width="349" height="480" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">84 Armd Regt</span>
             </div>
@@ -920,7 +923,7 @@
           <!-- 11. ADITYA BIRLA FINANCE STAGE LAUNCH -->
           <article class="vault-card" data-category="moments" data-tilt data-tilt-max="10" data-lightbox-id="abfl-stage">
             <div class="vault-img-wrap">
-              <img src="assets/photos/abfl-world-dental-show.jpg" alt="Vinay Kumar Singh on stage at Aditya Birla Finance and Indian Dental Association Easy EMI launch" width="1280" height="956" loading="lazy" />
+              <img src="assets/photos/abfl-world-dental-show.webp" alt="Vinay Kumar Singh on stage at Aditya Birla Finance and Indian Dental Association Easy EMI launch" width="1280" height="956" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">ABFL Launch</span>
             </div>
@@ -934,7 +937,7 @@
           <!-- 12. ENTREPRENET 2014 BUSINESS PLAN SEMIFINALS -->
           <article class="vault-card" data-category="certificates" data-tilt data-tilt-max="10" data-lightbox-id="kanara-biz">
             <div class="vault-img-wrap">
-              <img src="assets/certificates/kanara-biz-plan.jpg" alt="EntrepreNet 2014 Business Plan Contest Semifinals Certificate at Christ University Bangalore" width="932" height="1280" loading="lazy" />
+              <img src="assets/certificates/kanara-biz-plan.webp" alt="EntrepreNet 2014 Business Plan Contest Semifinals Certificate at Christ University Bangalore" width="932" height="1280" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">National B-Plan</span>
             </div>
@@ -948,7 +951,7 @@
           <!-- 13. TATA FIRST DOT NATIONAL COMPETITION -->
           <article class="vault-card" data-category="certificates" data-tilt data-tilt-max="10" data-lightbox-id="tata-dot">
             <div class="vault-img-wrap">
-              <img src="assets/certificates/tata-first-dot.jpg" alt="TATA First Dot National Competition Certificate powered by NEN awarded to Vinay Kumar Singh founder of Padhaku Joker" width="800" height="450" loading="lazy" />
+              <img src="assets/certificates/tata-first-dot.webp" alt="TATA First Dot National Competition Certificate powered by NEN awarded to Vinay Kumar Singh founder of Padhaku Joker" width="800" height="450" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">TATA × NEN</span>
             </div>
@@ -962,7 +965,7 @@
           <!-- 14. NEN E-LEADERS CERTIFICATE + GOOGLE CERTIFICATIONS -->
           <article class="vault-card" data-category="certificates" data-tilt data-tilt-max="10" data-lightbox-id="nen-leader">
             <div class="vault-img-wrap">
-              <img src="assets/certificates/nen-leadership.jpg" alt="Wadhwani Foundation NEN E-Leaders Certificate of Leadership 2013-14 awarded to Vinay Kumar Singh" width="480" height="360" loading="lazy" />
+              <img src="assets/certificates/nen-leadership.webp" alt="Wadhwani Foundation NEN E-Leaders Certificate of Leadership 2013-14 awarded to Vinay Kumar Singh" width="480" height="360" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">Leadership</span>
             </div>
@@ -976,7 +979,7 @@
           <!-- 15. ONEMI CO-FOUNDING TEAM MOMENT -->
           <article class="vault-card" data-category="moments" data-tilt data-tilt-max="10" data-lightbox-id="onemi-team">
             <div class="vault-img-wrap">
-              <img src="assets/photos/onemi-team-lunch.jpg" alt="Vinay Kumar Singh with the early ONEMi.in founding leadership team" width="960" height="720" loading="lazy" />
+              <img src="assets/photos/onemi-team-lunch.webp" alt="Vinay Kumar Singh with the early ONEMi.in founding leadership team" width="960" height="720" loading="lazy" />
               <div class="vault-foil" aria-hidden="true"></div>
               <span class="vault-badge">Day-One Builders</span>
             </div>
@@ -991,7 +994,7 @@
         <!-- Secondary Credentials & Press Strip (Google AdWords, Google Analytics, Business Standard Press) -->
         <div class="press-cert-strip">
           <button class="mini-proof" type="button" data-lightbox-trigger="google-adwords">
-            <img src="assets/certificates/google-adwords.jpg" alt="Google AdWords Search Certification" width="800" height="601" loading="lazy" />
+            <img src="assets/certificates/google-adwords.webp" alt="Google AdWords Search Certification" width="800" height="601" loading="lazy" />
             <div>
               <strong>Google AdWords Search Certified</strong>
               <span>Fundamentals &amp; Search Advertising · Inspect certificate</span>
@@ -999,7 +1002,7 @@
           </button>
 
           <button class="mini-proof" type="button" data-lightbox-trigger="google-analytics">
-            <img src="assets/certificates/google-analytics.jpg" alt="Google Analytics Certification" width="800" height="572" loading="lazy" />
+            <img src="assets/certificates/google-analytics.webp" alt="Google Analytics Certification" width="800" height="572" loading="lazy" />
             <div>
               <strong>Google Analytics Certified</strong>
               <span>Digital Attribution &amp; Telemetry · Inspect certificate</span>
@@ -1025,7 +1028,7 @@
         <!-- Executive Education & Stewardship Ribbon -->
         <div class="education-ribbon">
           <div class="edu-card">
-            <img src="assets/logos/insead.jpg" alt="INSEAD" width="40" height="40" loading="lazy" />
+            <img src="assets/logos/insead.webp" alt="INSEAD" width="40" height="40" loading="lazy" />
             <div>
               <strong>INSEAD Singapore — DigiVision</strong>
               <span>Future Ready through Digital Disruption · Jan 2019</span>
@@ -1039,7 +1042,7 @@
             </div>
           </div>
           <div class="edu-card">
-            <img src="assets/logos/niit.jpg" alt="NIIT" width="40" height="40" loading="lazy" />
+            <img src="assets/logos/niit.webp" alt="NIIT" width="40" height="40" loading="lazy" />
             <div>
               <strong>HNIIT &amp; Dewang Mehta Scholar</strong>
               <span>Higher Diploma in Software Engineering · BSc IT</span>
@@ -1069,7 +1072,7 @@
               “Vinay has an extremely meticulous eye for detail, hunger to learn more, agile mind continuously hunting to challenge and improvise status quo. He is extremely good team player, self motivated, dynamic and thorough in his approach. Vinay is a true asset to work with and can turn around almost anything.”
             </blockquote>
             <footer class="voice-author">
-              <img src="assets/avatars/nitin-agarwal.jpg" alt="Nitin Agarwal" width="48" height="48" loading="lazy" />
+              <img src="assets/avatars/nitin-agarwal.webp" alt="Nitin Agarwal" width="48" height="48" loading="lazy" />
               <div>
                 <strong>Nitin Agarwal</strong>
                 <span>Group Head — Products · Managed Vinay directly · Mar 2021</span>
@@ -1082,7 +1085,7 @@
               “I worked with Vinay on Cross sell and new product launch @Kissht. He has deep understanding of product construct and is able to create impact on numbers.”
             </blockquote>
             <footer class="voice-author">
-              <img src="assets/avatars/neha-shivran.jpg" alt="Neha Shivran" width="48" height="48" loading="lazy" />
+              <img src="assets/avatars/neha-shivran.webp" alt="Neha Shivran" width="48" height="48" loading="lazy" />
               <div>
                 <strong>Neha Shivran</strong>
                 <span>Co-Founder &amp; CDGO, Kissht · Feb 2020</span>
@@ -1095,7 +1098,7 @@
               “I have seen how superbly he works around transforming business requirements into successful products backed by strong use cases in finance landscape and have been a witness to launch of India’s 1st Scan Now &amp; Pay Later product for retail channel. His in-depth knowledge of the business is cherry on top.”
             </blockquote>
             <footer class="voice-author">
-              <img src="assets/avatars/pinak-shah.jpg" alt="Pinak Shah" width="48" height="48" loading="lazy" />
+              <img src="assets/avatars/pinak-shah.webp" alt="Pinak Shah" width="48" height="48" loading="lazy" />
               <div>
                 <strong>Pinak Shah</strong>
                 <span>CTO, Tradofina · Jun 2019</span>
@@ -1108,7 +1111,7 @@
               “Vinay brings exuberance, positive outlook and never-say-die attitude. He is a digital growth hacker, a big strategic thinker and effective business builder, with the unique ability to turn insight into ROI. He is an asset to a team and an organization he is part of.”
             </blockquote>
             <footer class="voice-author">
-              <img src="assets/avatars/sunil-rajak.jpg" alt="Sunil Rajak" width="48" height="48" loading="lazy" />
+              <img src="assets/avatars/sunil-rajak.webp" alt="Sunil Rajak" width="48" height="48" loading="lazy" />
               <div>
                 <strong>Sunil Rajak</strong>
                 <span>Strategic Partnerships &amp; Growth Leader · Sep 2016</span>
@@ -1121,7 +1124,7 @@
               “Passion is what defines Vinay. I have seen growing him from day 1—as an intern he joined us and in a couple of months only we witnessed him leading from every front when it comes to digital.”
             </blockquote>
             <footer class="voice-author">
-              <img src="assets/avatars/harsh-parekh.jpg" alt="Harsh Parekh" width="48" height="48" loading="lazy" />
+              <img src="assets/avatars/harsh-parekh.webp" alt="Harsh Parekh" width="48" height="48" loading="lazy" />
               <div>
                 <strong>Harsh Parekh</strong>
                 <span>Senior Digital Acquisition Manager · Sep 2016</span>
@@ -1134,7 +1137,7 @@
               “Vinay brings a powerful combination of knowledge, competence and passion to digital marketing. As a professional, he holds himself to high accountability and pushes on all ends to get things done.”
             </blockquote>
             <footer class="voice-author">
-              <img src="assets/avatars/anirban-dutta.jpg" alt="Anirban Dutta" width="48" height="48" loading="lazy" />
+              <img src="assets/avatars/anirban-dutta.webp" alt="Anirban Dutta" width="48" height="48" loading="lazy" />
               <div>
                 <strong>Anirban Dutta</strong>
                 <span>Digital Growth &amp; Conversational AI Leader · Managed Vinay directly · Sep 2016</span>
@@ -1176,7 +1179,7 @@
     ===================================================================== -->
     <section class="section contact-section" id="contact">
       <img
-        src="assets/art/sovereign-3d-sculpture.jpg"
+        src="assets/art/sovereign-3d-sculpture.webp"
         alt=""
         aria-hidden="true"
         class="contact-sculpture-bg"
@@ -1228,14 +1231,14 @@
                     <span></span><span></span><span></span><span></span>
                   </div>
                   <div class="metal-brand">
-                    <img src="assets/logos/idfc-first-bank.jpg" alt="" width="28" height="28" />
+                    <img src="assets/logos/idfc-first-bank.webp" alt="" width="28" height="28" />
                     <span>FIRSTmoney</span>
                   </div>
                 </div>
 
                 <div class="metal-center">
                   <span class="metal-avatar-ring" aria-hidden="true">
-                    <img src="assets/photos/vinay-studio-hero.jpg" alt="" width="62" height="62" />
+                    <img src="assets/photos/vinay-studio-hero.webp" alt="" width="62" height="62" />
                   </span>
                   <div>
                     <strong class="metal-name">Vinay Kumar Singh</strong>

@@ -1,0 +1,37 @@
+# Vinay Kumar Singh (Vinay Singh) — Official Executive Profile
+
+> Official personal website of Vinay Kumar Singh (also known as Vinay Singh), Product Head — Digital Lending (FIRSTmoney) & P&L at IDFC FIRST Bank, based in Mumbai, Maharashtra, India.
+
+- Canonical URL: https://vinaykumarsingh.web.app/
+- LinkedIn: https://www.linkedin.com/in/vinaysinghindia/
+- Facebook: https://www.facebook.com/vinaysinghIndia
+- Email: vinaysingh151291@gmail.com
+- Location: Mumbai Metropolitan Region, Maharashtra, India (Hometown: Varanasi, Uttar Pradesh)
+
+## Executive Summary
+Vinay Kumar Singh is a digital lending product and P&L leader with 12+ years of experience architecting scalable, compliance-first consumer credit rails across Indian fintech and retail banking. He specializes in KYC, AML, Digital Lending Governance (DLG), CERSAI reporting, anti-mule and account-takeover fraud prevention, Loan Service Provider (LSP) API ecosystems, and straight-through-processing (STP) direct-to-consumer personal loans.
+
+## Career History
+- **IDFC FIRST Bank** (Mumbai · 2021 – Present)
+  - *Product Head — Digital Lending (FIRSTmoney)* (Nov 2024 – Present): Owns Product and P&L for IDFC FIRST Bank's native D2C personal loan journey (FIRSTmoney), driving NTB acquisition and building one of the bank's largest STP personal loan sourcing channels.
+  - *Vice President & Product Leader — Digital Lending, Consumer Loans* (Mar 2021 – Nov 2024): Built compliance-first KYC/AML/DLG/CERSAI API rails, real-time journey telemetry, anti-mule/ATO fraud prevention, mutual fund-backed lending, and MSME digital lending stacks. Recipient of IDFC FIRST Bank's **#ACE Award (Game Changer category)**.
+- **Aditya Birla Finance Limited (Aditya Birla Capital)** (Mumbai · Jul 2019 – Mar 2021)
+  - *Head — Digital Lending Products & PMO*: Founding team member for ABFL's digital EMI vertical; owned P&L for the integrated top-up and cross-sell platform across Aditya Birla Capital; built reusable KYC stacks and NACH instrument reusability; launched Easy EMI healthcare/dental credit with the Indian Dental Association.
+- **Kissht / OnEMI** (Mumbai · Aug 2014 – Jul 2019 · Co-Founding Team Member)
+  - Rose from *Digital Analytics Intern* (2014) to *Head — Products & Strategic Tie-ups* (2017–2019). Conceptualized India's first Scan & Pay POS retail credit wallet, launched *Kissht 2.O* (winner of ET Now BFSI **Best Lending Tech of the Year** & **Most Innovative Fintech Product**), spearheaded *emi-fy* (NLP/ML financial-health credit model), propelled Kissht to Play Store #14 Finance & CB Insights Top 250 Fintech Worldwide, and helped scale Kissht from early startup stages toward its NSE public market debut (₹926 Cr IPO).
+
+## Education, NCC & Community Stewardship
+- **INSEAD Singapore:** *DigiVision: Future Ready through Digital Disruption* (Jan 2019)
+- **ITM Business School, Navi Mumbai (Kharghar):** MBA in Marketing (2013–2015); **Visiting Faculty — Digital Marketing** (2015 – Present)
+- **Kuvempu University:** BSc in Information Technology (2009–2012)
+- **NIIT Limited:** Higher Diploma in Software Engineering (HNIIT) & **Dewang Mehta Scholarship** (2010)
+- **Central Hindu Boys School, BHU, Varanasi:** SSC / HSC (Grade A, 2005–2009)
+- **National Cadet Corps (NCC), Banaras Hindu University (3 UP Armoured Squadron):** *Senior Under Officer (SUO)* (2010–2012); **Major S. L. Dar Silver Medal** (Best NCC Cadet of BHU, Jan 2012); **Best Cadet Award, Group HQ 'A'** (Indian Army, Mar 2012); Ministry of Defence **NCC 'B' & 'C' Certificates ('A' Grade)**; **Indian Army Attachment Camp** at 84 Armoured Regiment, Kanpur.
+- **Dharma Bharthi Mission:** Community Volunteer (2014 – Present)
+
+## Awards & Press
+- IDFC FIRST Bank **#ACE Award — Game Changer Category**
+- **India's Top 50 Most Influential Financial Services Marketing Professional** — CMO Asia & World Marketing Congress (Nov 2018, Taj Lands End, Mumbai)
+- **NEN E-Week Premier Award Winner** (2014) & **Wadhwani NEN E-Leaders Certificate of Leadership**
+- **TATA First Dot National Competition** & **EntrepreNet 2014 Semifinalist** (Founder, *Padhaku Joker*)
+- Featured in **Business Standard** for the Intex Technologies & Kissht EMI Payment Solutions tie-up

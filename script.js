@@ -375,7 +375,7 @@
       title: 'FIRSTmoney — Native D2C Digital Lending',
       summary: 'End-to-end digital and native personal loan journey owned from product vision through full P&L—accelerating new-to-bank acquisition and building one of IDFC FIRST Bank’s largest straight-through-processing (STP) personal loan channels.',
       metrics: ['Full P&L Ownership', 'Native STP Channel', 'NTB Acquisition Engine', 'Zero-Touch Onboarding'],
-      proofImg: 'assets/photos/idfc-ace-gamechanger-award.jpg',
+      proofImg: 'assets/photos/idfc-ace-gamechanger-award.webp',
       proofTitle: 'IDFC FIRST Bank — #ACE Game Changer Award',
       proofSub: 'Awarded for Digital Lending impact · View certificate',
       lightboxId: 'ace-award',
@@ -392,7 +392,7 @@
       title: 'Compliance-First API, DLG & Fraud Shield',
       summary: 'High-throughput API rail unifying KYC, AML, Digital Lending Governance (DLG), CERSAI reporting, and live journey telemetry—engineered to stop mule bank accounts and account takeovers before disbursal.',
       metrics: ['DLG Governance', 'Anti-Mule Shield', 'CERSAI Reporting', 'LSP Partner Rails'],
-      proofImg: 'assets/photos/idfc-ace-gamechanger-award.jpg',
+      proofImg: 'assets/photos/idfc-ace-gamechanger-award.webp',
       proofTitle: 'Awarded #ACE Game Changer — Digital Lending',
       proofSub: 'Recognized by Retail Assets & Consumer Lending leadership',
       lightboxId: 'ace-award',
@@ -409,7 +409,7 @@
       title: 'Mutual Fund & MSME Digital Lending Stacks',
       summary: 'Expanded IDFC FIRST Bank’s digital lending architecture beyond unsecured personal loans by shipping a mutual fund-backed loan application stack and an audit-ready MSME lending journey.',
       metrics: ['Loan Against Mutual Funds', 'MSME Digital Stack', 'End-to-End Audit SOPs', 'Modular Credit Core'],
-      proofImg: 'assets/photos/cmo-asia-award-portrait.jpg',
+      proofImg: 'assets/photos/cmo-asia-award-portrait.webp',
       proofTitle: 'Financial Services Leadership Citation',
       proofSub: 'CMO Asia & World Marketing Congress · View citation',
       lightboxId: 'cmo-plaque',
@@ -426,7 +426,7 @@
       title: 'Integrated Top-Up, Cross-Sell & EMI Platform',
       summary: 'Founding team leader for ABFL’s digital EMI vertical. Owned P&L for the integrated top-up and cross-sell platform spanning Aditya Birla Capital cohorts, powered by reusable KYC and NACH architecture.',
       metrics: ['Cross-Sell P&L Owner', 'Reusable NACH Rails', 'Modular KYC Stack', 'Healthcare EMI Launch'],
-      proofImg: 'assets/photos/abfl-world-dental-show.jpg',
+      proofImg: 'assets/photos/abfl-world-dental-show.webp',
       proofTitle: 'ABFL × Indian Dental Association EMI Launch',
       proofSub: 'World Dental Show, BKC Mumbai · View stage photo',
       lightboxId: 'abfl-stage',
@@ -443,7 +443,7 @@
       title: 'Kissht 2.O, Scan & Pay POS Wallet & emi-fy AI',
       summary: 'Co-founding team member who helped scale OnEMI into Kissht (now NSE-listed at ₹926 Cr IPO)—launching India’s first Scan & Pay POS credit wallet, Kissht 2.O (ET Now Best Lending Tech of the Year), and emi-fy ML/NLP scoring.',
       metrics: ['ET Now Best Lending Tech', 'CB Insights Top 250', 'emi-fy NLP ML Engine', 'NSE IPO Alumni'],
-      proofImg: 'assets/photos/et-now-bfsi-1.jpg',
+      proofImg: 'assets/photos/et-now-bfsi-1.webp',
       proofTitle: 'ET Now BFSI Awards — Best Lending Tech (Kissht 2.0)',
       proofSub: 'Dual BFSI Awards winner · View award trophy',
       lightboxId: 'et-now-bfsi',
@@ -603,119 +603,119 @@
   const PROOF_ITEMS = [
     {
       id: 'ace-award',
-      src: 'assets/photos/idfc-ace-gamechanger-award.jpg',
+      src: 'assets/photos/idfc-ace-gamechanger-award.webp',
       issuer: 'IDFC FIRST Bank · Digital Lending',
       title: '#ACE Award — Game Changer Category',
       desc: 'Certificate of Appreciation signed by Head of Retail Assets, Business Head of Consumer Lending, and Head HR for making a positive impact through innovative ideas at IDFC FIRST Bank.'
     },
     {
       id: 'cmo-stage',
-      src: 'assets/photos/cmo-asia-stage-hd.jpg',
+      src: 'assets/photos/cmo-asia-stage-hd.webp',
       issuer: 'CMO Asia & World Marketing Congress · Taj Lands End, Mumbai',
       title: 'India’s Top 50 Financial Services Marketing Professional (Stage Award)',
       desc: 'Vinay Kumar Singh accepting recognition on stage at the Financial Services Marketing Summit & Awards in November 2018.'
     },
     {
       id: 'cmo-plaque',
-      src: 'assets/photos/cmo-asia-award-portrait.jpg',
+      src: 'assets/photos/cmo-asia-award-portrait.webp',
       issuer: 'World Marketing Congress · Nov 27, 2018',
       title: 'Most Influential Financial Services Marketing Professional — Framed Citation',
       desc: 'Official framed citation highlighting Vinay’s leadership across digital lending, product innovation, ML/NLP customer insights, NEN mentorship, and Banaras Hindu University Silver Medal.'
     },
     {
       id: 'et-now-bfsi',
-      src: 'assets/photos/et-now-bfsi-1.jpg',
+      src: 'assets/photos/et-now-bfsi-1.webp',
       issuer: 'ET Now World BFSI Awards · Feb 2019 · Taj Lands End, Mumbai',
       title: 'Best Lending Tech of the Year (Kissht 2.0) & Most Innovative Fintech Product',
       desc: 'Dual BFSI industry trophies awarded to Kissht Lending OS (Kissht 2.0) during Vinay’s tenure heading products and strategic tie-ups.'
     },
     {
       id: 'kissht-ipo',
-      src: 'assets/photos/kissht-ipo-reflection.jpg',
+      src: 'assets/photos/kissht-ipo-reflection.webp',
       issuer: 'ET Entrepreneur · NSE Public Market Debut',
       title: 'Kissht Parent NSE IPO — ₹926 Crore Issue & 11.7% Listing Premium',
       desc: 'Milestone marking the journey from Vinay joining OnEMI as an intern & co-founding team member in 2014 to Kissht ringing the bell on India’s National Stock Exchange.'
     },
     {
       id: 'cb-insights',
-      src: 'assets/photos/kissht-cb-insights-250.jpg',
+      src: 'assets/photos/kissht-cb-insights-250.webp',
       issuer: 'CB Insights Global Fintech 250',
       title: 'Top 250 Fintech Worldwide & Top 15 POS Lending',
       desc: 'Kissht named alongside global leaders Affirm, SoFi, and Upgrade during Vinay’s co-founding leadership across POS BNPL and partnerships.'
     },
     {
       id: 'major-dar',
-      src: 'assets/certificates/major-sl-dar-award.jpg',
+      src: 'assets/certificates/major-sl-dar-award.webp',
       issuer: 'Banaras Hindu University · Jan 26, 2012',
       title: 'Major S. L. Dar Silver Medal — Best NCC Cadet of the University',
       desc: 'Certified that SUO Vinay Kumar Singh (3 UP Armoured Squadron NCC, BHU, Varanasi) was adjudged Best NCC Cadet of the University for outstanding proficiency, character, and conduct.'
     },
     {
       id: 'ncc-b',
-      src: 'assets/certificates/ncc-bc-certificate.jpg',
+      src: 'assets/certificates/ncc-bc-certificate.webp',
       issuer: 'Ministry of Defence, Government of India · Jun 2011',
       title: 'NCC Certificate ‘B’ — Grade ‘A’ (Senior Under Officer)',
       desc: 'Issued under the authority of the Ministry of Defence to Senior Under Officer Vinay Kumar Singh, 3 UP Armd Sqn NCC, BHU Varanasi.'
     },
     {
       id: 'ncc-c',
-      src: 'assets/certificates/ncc-c-certificate.jpg',
+      src: 'assets/certificates/ncc-c-certificate.webp',
       issuer: 'Ministry of Defence, Government of India · 2012',
       title: 'NCC Certificate ‘C’ — Grade ‘A’ (Senior Under Officer)',
       desc: 'Highest National Cadet Corps examination passed with top ‘A’ grading, earned alongside Best Cadet Award, Group HQ ‘A’, BHU.'
     },
     {
       id: 'army-camp',
-      src: 'assets/certificates/army-attachment-camp.jpg',
+      src: 'assets/certificates/army-attachment-camp.webp',
       issuer: 'Indian Army · 84 Armoured Regiment, Kanpur',
       title: 'Attachment of NCC Personnel to Regular Army Unit',
       desc: 'Selected from Varanasi for 15-day regular army attachment training with the 84 Armoured Regiment.'
     },
     {
       id: 'abfl-stage',
-      src: 'assets/photos/abfl-world-dental-show.jpg',
+      src: 'assets/photos/abfl-world-dental-show.webp',
       issuer: 'Aditya Birla Finance Limited · World Dental Show, BKC Mumbai',
       title: 'ABFL × Indian Dental Association — Easy EMI Launch on Stage',
       desc: 'Vinay Kumar Singh (second from left) on stage with Aditya Birla Finance and IDA leadership launching Easy EMI financing for dental treatments.'
     },
     {
       id: 'kanara-biz',
-      src: 'assets/certificates/kanara-biz-plan.jpg',
+      src: 'assets/certificates/kanara-biz-plan.webp',
       issuer: 'Kanara Entrepreneurs & Christ University, Bangalore · Dec 2013',
       title: 'EntrepreNet 2014 Business Plan Contest — Semifinalist',
       desc: 'National entrepreneurship recognition for Padhaku Joker, Vinay’s student-centric platform connecting colleges, coaching institutes, and education-loan banks.'
     },
     {
       id: 'tata-dot',
-      src: 'assets/certificates/tata-first-dot.jpg',
+      src: 'assets/certificates/tata-first-dot.webp',
       issuer: 'TATA First Dot powered by Wadhwani NEN',
       title: 'TATA First Dot National Student Startup Competition',
       desc: 'Awarded to Vinay Kumar Singh as Founder of Padhaku Joker in India’s premier national student startup mentoring competition.'
     },
     {
       id: 'nen-leader',
-      src: 'assets/certificates/nen-leadership.jpg',
+      src: 'assets/certificates/nen-leadership.webp',
       issuer: 'Wadhwani Foundation · National Entrepreneurship Network · 2013–14',
       title: 'NEN E-Leaders Certificate of Leadership',
       desc: 'Recognized for building a vibrant entrepreneurship ecosystem at ITM Business School Mumbai and winning its first E-Week Premier Trophy.'
     },
     {
       id: 'onemi-team',
-      src: 'assets/photos/onemi-team-lunch.jpg',
+      src: 'assets/photos/onemi-team-lunch.webp',
       issuer: 'ONEMi.in (now Kissht) · Mumbai',
       title: 'ONEMi.in Early Co-Founding Team Strategy Table',
       desc: 'Vinay Kumar Singh with the founding leadership team during the hyper-growth early days of building ONEMi.in into Kissht.'
     },
     {
       id: 'google-adwords',
-      src: 'assets/certificates/google-adwords.jpg',
+      src: 'assets/certificates/google-adwords.webp',
       issuer: 'Google Partners',
       title: 'Google AdWords Search Certification',
       desc: 'Certified in AdWords Fundamentals and Search Advertising exams powering performance-driven fintech acquisition.'
     },
     {
       id: 'google-analytics',
-      src: 'assets/certificates/google-analytics.jpg',
+      src: 'assets/certificates/google-analytics.webp',
       issuer: 'Google Partners',
       title: 'Google Analytics Certification',
       desc: 'Certified in digital attribution, funnel diagnostics, and real-time conversion analytics.'

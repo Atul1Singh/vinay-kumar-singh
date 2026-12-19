@@ -3,6 +3,17 @@
     "public": ".",
     "cleanUrls": true,
     "trailingSlash": false,
+    "redirects": [
+      { "source": "/about", "destination": "/#story", "type": 301 },
+      { "source": "/impact", "destination": "/#systems", "type": 301 },
+      { "source": "/journey", "destination": "/#journey", "type": 301 },
+      { "source": "/honors", "destination": "/#vault", "type": 301 },
+      { "source": "/awards", "destination": "/#vault", "type": 301 },
+      { "source": "/certificates", "destination": "/#vault", "type": 301 },
+      { "source": "/endorsements", "destination": "/#voices", "type": 301 },
+      { "source": "/contact", "destination": "/#contact", "type": 301 },
+      { "source": "/linkedin", "destination": "https://www.linkedin.com/in/vinaysinghindia/", "type": 302 }
+    ],
     "ignore": [
       "firebase.json",
       ".firebaserc",
@@ -25,13 +36,13 @@
         ]
       },
       {
-        "source": "**/*.@(css|js|svg|webp|png|jpg|jpeg|woff2)",
+        "source": "**/*.@(css|js|svg|webp|png|jpg|jpeg|ico|woff2)",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
         ]
       },
       {
-        "source": "**/*.html",
+        "source": "**/*.@(html|xml|txt)",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
         ]
