@@ -4,12 +4,12 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
-      { "source": "/about", "destination": "/#story", "type": 301 },
+      { "source": "/about", "destination": "/biography", "type": 301 },
+      { "source": "/bio", "destination": "/biography", "type": 301 },
       { "source": "/impact", "destination": "/#systems", "type": 301 },
       { "source": "/journey", "destination": "/#journey", "type": 301 },
-      { "source": "/honors", "destination": "/#vault", "type": 301 },
-      { "source": "/awards", "destination": "/#vault", "type": 301 },
-      { "source": "/certificates", "destination": "/#vault", "type": 301 },
+      { "source": "/awards", "destination": "/honors", "type": 301 },
+      { "source": "/certificates", "destination": "/honors", "type": 301 },
       { "source": "/endorsements", "destination": "/#voices", "type": 301 },
       { "source": "/contact", "destination": "/#contact", "type": 301 },
       { "source": "/linkedin", "destination": "https://www.linkedin.com/in/vinaysinghindia/", "type": 302 }
@@ -19,6 +19,7 @@
       ".firebaserc",
       ".nojekyll",
       ".gitignore",
+      "README.md",
       "vercel.json",
       ".git/**",
       ".firebase/**",
@@ -43,6 +44,12 @@
       },
       {
         "source": "/",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        ]
+      },
+      {
+        "source": "/@(biography|honors)",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
         ]

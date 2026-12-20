@@ -13,8 +13,22 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
-# AI & Search Profile Summary: https://vinaykumarsingh.web.app/llms.txt
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI & Search Profile Dossiers:
+# https://vinaykumarsingh.web.app/llms.txt
+# https://vinaykumarsingh.web.app/llms-full.txt
 Sitemap: https://vinaykumarsingh.web.app/sitemap.xml
