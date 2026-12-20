@@ -2,7 +2,9 @@
 
 **Live Website:** [https://vinaykumarsingh.web.app/](https://vinaykumarsingh.web.app/)  
 **Biography:** [https://vinaykumarsingh.web.app/biography](https://vinaykumarsingh.web.app/biography)  
+**Digital Lending Systems:** [https://vinaykumarsingh.web.app/digital-lending](https://vinaykumarsingh.web.app/digital-lending)  
 **Awards & Certificates:** [https://vinaykumarsingh.web.app/honors](https://vinaykumarsingh.web.app/honors)  
+**AI Search Dossier:** [https://vinaykumarsingh.web.app/llms.txt](https://vinaykumarsingh.web.app/llms.txt)  
 **LinkedIn:** [https://www.linkedin.com/in/vinaysinghindia/](https://www.linkedin.com/in/vinaysinghindia/)
 
 ---

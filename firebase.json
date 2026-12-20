@@ -49,7 +49,7 @@
         ]
       },
       {
-        "source": "/@(biography|honors)",
+        "source": "/@(biography|honors|digital-lending)",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
         ]

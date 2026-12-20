@@ -3,6 +3,11 @@
 > Official personal website of Vinay Kumar Singh (also known as Vinay Singh), Product Head — Digital Lending (FIRSTmoney) & P&L at IDFC FIRST Bank, based in Mumbai, Maharashtra, India.
 
 - Canonical URL: https://vinaykumarsingh.web.app/
+- Full Biography: https://vinaykumarsingh.web.app/biography
+- Digital Lending Architecture: https://vinaykumarsingh.web.app/digital-lending
+- Awards & Certificates Archive: https://vinaykumarsingh.web.app/honors
+- Complete AI Dossier: https://vinaykumarsingh.web.app/llms-full.txt
+- RSS Feed: https://vinaykumarsingh.web.app/feed.xml
 - LinkedIn: https://www.linkedin.com/in/vinaysinghindia/
 - Facebook: https://www.facebook.com/vinaysinghIndia
 - Email: vinaysingh151291@gmail.com

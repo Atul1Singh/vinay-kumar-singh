@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinay Kumar Singh — Digital Lending Architecture, FIRSTmoney (IDFC FIRST Bank), Aditya Birla &amp; Kissht</title>
+  <meta name="description" content="How Vinay Kumar Singh (Vinay Singh) architects scalable, compliance-first digital lending systems in India: FIRSTmoney D2C STP personal loans at IDFC FIRST Bank, KYC/AML/DLG/CERSAI zero-leakage rails, Aditya Birla Finance cross-sell &amp; reusable NACH, and Kissht 2.O &amp; emi-fy NLP." />
+  <meta name="keywords" content="Vinay Kumar Singh digital lending, Vinay Singh FIRSTmoney, Vinay Singh IDFC FIRST Bank, Vinay Singh Kissht 2.0, Vinay Singh emi-fy, Vinay Singh Aditya Birla Finance, DLG compliance India, CERSAI digital lending, anti-mule lending architecture Mumbai" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#06090F" />
+  <link rel="canonical" href="https://vinaykumarsingh.web.app/digital-lending" />
+  <link rel="me" href="https://www.linkedin.com/in/vinaysinghindia/" />
+  <link rel="me" href="https://www.facebook.com/vinaysinghIndia" />
+  <link rel="me" href="https://github.com/Atul1Singh/vinay-kumar-singh" />
+  <link rel="alternate" type="application/rss+xml" title="Vinay Kumar Singh — Official Profile &amp; Updates" href="https://vinaykumarsingh.web.app/feed.xml" />
+
+  <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://vinaykumarsingh.web.app/digital-lending" />
+  <meta property="og:title" content="Digital Lending Architecture by Vinay Kumar Singh — IDFC FIRST Bank · Aditya Birla · Kissht" />
+  <meta property="og:description" content="12+ years building India's native digital lending channels, compliance-first KYC/AML/DLG/CERSAI rails, anti-mule fraud defense, and ML/NLP credit decisioning." />
+  <meta property="og:image" content="https://vinaykumarsingh.web.app/og-image.png" />
+  <meta property="og:site_name" content="Vinay Kumar Singh" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Vinay Kumar Singh", "item": "https://vinaykumarsingh.web.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Digital Lending Systems", "item": "https://vinaykumarsingh.web.app/digital-lending" }
+          ]
+        },
+        {
+          "@type": "Article",
+          "@id": "https://vinaykumarsingh.web.app/digital-lending#article",
+          "headline": "Building Compliant, Zero-Leakage Digital Lending Systems in India — Vinay Kumar Singh",
+          "description": "Overview of Vinay Kumar Singh's flagship digital credit engines across IDFC FIRST Bank (FIRSTmoney), Aditya Birla Finance, and Kissht.",
+          "datePublished": "2026-12-20T11:16:00+05:30",
+          "dateModified": "2026-12-20T11:16:00+05:30",
+          "image": "https://vinaykumarsingh.web.app/og-image.png",
+          "author": {
+            "@type": "Person",
+            "@id": "https://vinaykumarsingh.web.app/#person",
+            "name": "Vinay Kumar Singh",
+            "alternateName": ["Vinay Singh", "Vinay Kumar"],
+            "url": "https://vinaykumarsingh.web.app/"
+          },
+          "publisher": {
+            "@type": "Person",
+            "@id": "https://vinaykumarsingh.web.app/#person",
+            "name": "Vinay Kumar Singh"
+          },
+          "mainEntityOfPage": "https://vinaykumarsingh.web.app/digital-lending"
+        }
+      ]
+    }
+  </script>
+  <style>
+    .subpage-main { padding: 7.5rem 0 4.5rem; }
+    .arch-grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; max-width: 86ch; }
+    .arch-card { padding: 1.85rem 2rem; border-radius: 20px; background: rgba(13,19,29,.86); border: 1px solid rgba(244,239,230,.09); }
+    .arch-kicker { display: block; font-size: 0.76rem; font-weight: 700; color: var(--gold); margin-bottom: 0.35rem; }
+    .arch-card h2 { margin: 0 0 0.75rem; font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.22; color: var(--ink-primary); }
+    .arch-card p { margin: 0 0 0.85rem; color: var(--ink-secondary); }
+    .arch-card p:last-child { margin-bottom: 0; }
+    .arch-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
+    .arch-tags span { padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600; color: var(--gold-bright); background: rgba(226,184,107,.1); border: 1px solid rgba(226,184,107,.28); }
+    .sub-mobile-home { display: none; padding: 0.44rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: rgba(226,184,107,.14); border: 1px solid rgba(226,184,107,.38); color: var(--gold-bright); }
+    @media (max-width: 900px) { .sub-mobile-home { display: inline-flex; } }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-mark" href="/" aria-label="Vinay Kumar Singh home">
+        <span class="brand-medallion" aria-hidden="true">
+          <span class="medallion-halo"></span>
+          <span class="medallion-orbit"><span class="medallion-spark"></span></span>
+          <span class="medallion-disc">
+            <img src="assets/art/vinay-ribbon-v.webp" alt="" width="44" height="44" />
+          </span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Vinay Kumar <em class="brand-surname">Singh</em></span>
+          <span class="brand-sub"><span class="brand-pulse"></span>Product Head · IDFC FIRST Bank</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/biography">Biography</a>
+        <a href="/digital-lending" class="is-active">Digital Lending</a>
+        <a href="/honors">Honors</a>
+        <a href="/#contact" class="nav-cta">Connect</a>
+      </nav>
+      <a class="sub-mobile-home" href="/">← Home</a>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="container">
+      <p class="kicker">Digital Credit Blueprint</p>
+      <h1 class="section-title">Digital Lending Systems Built by Vinay Kumar Singh</h1>
+      <p class="story-lead">
+        Over twelve years in Mumbai’s banking and fintech ecosystem, <strong>Vinay Kumar Singh (Vinay Singh)</strong> has built and scaled high-velocity consumer credit architectures across <strong>IDFC FIRST Bank (FIRSTmoney)</strong>, <strong>Aditya Birla Finance (Aditya Birla Capital)</strong>, and <strong>Kissht (OnEMI)</strong>.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.4rem;">
+        <a class="btn btn-gold" href="/#systems">Explore Interactive Showcase</a>
+        <a class="btn btn-glass" href="/biography">Read Executive Biography</a>
+        <a class="btn btn-ghost" href="/honors">Awards &amp; Certificates</a>
+      </div>
+
+      <div class="arch-grid">
+        <article class="arch-card">
+          <span class="arch-kicker">IDFC FIRST Bank · Nov 2024 – Present</span>
+          <h2>FIRSTmoney — Native Direct-to-Consumer (D2C) STP Personal Loans</h2>
+          <p>
+            Owning Product and P&amp;L for IDFC FIRST Bank’s flagship native digital personal loan journey, Vinay Kumar Singh leads the mandate to accelerate new-to-bank (NTB) acquisition and establish one of India’s largest straight-through-processing (STP) personal loan sourcing channels—combining instant digital onboarding, transparent pricing, and zero-touch disbursals.
+          </p>
+          <div class="arch-tags">
+            <span>Full P&amp;L Ownership</span><span>Native D2C STP</span><span>NTB Acquisition</span><span>IDFC FIRST Bank</span>
+          </div>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-kicker">IDFC FIRST Bank · Mar 2021 – Nov 2024</span>
+          <h2>Compliance-First API, DLG, CERSAI &amp; Zero-Leakage Fraud Rails</h2>
+          <p>
+            As Vice President &amp; Product Leader for Digital Lending &amp; Consumer Loans, Vinay engineered high-throughput API rails connecting leading Loan Service Providers (LSPs) across fintech, e-commerce, and insurtech—embedding KYC, AML, Digital Lending Governance (DLG), CERSAI reporting, and anti-mule / account-takeover fraud controls directly into the core stack. He also launched Mutual Fund-backed and MSME digital lending stacks and received IDFC FIRST Bank’s <strong>#ACE Game Changer Award</strong>.
+          </p>
+          <div class="arch-tags">
+            <span>KYC &amp; AML</span><span>DLG Governance</span><span>CERSAI Reporting</span><span>Anti-Mule Shield</span><span>MSME &amp; MF Lending</span>
+          </div>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-kicker">Aditya Birla Finance Limited · Jul 2019 – Mar 2021</span>
+          <h2>Integrated Top-Up, Cross-Sell Platform &amp; Reusable NACH Architecture</h2>
+          <p>
+            As Head of Digital Lending Products &amp; PMO and a founding member of ABFL’s digital EMI vertical, Vinay owned P&amp;L for Aditya Birla Capital’s unified top-up and cross-sell platform, engineered reusable KYC and NACH mandate instruments, and rolled out specialized Easy EMI healthcare credit partnerships including the Indian Dental Association launch in BKC Mumbai.
+          </p>
+          <div class="arch-tags">
+            <span>Cross-Sell P&amp;L</span><span>Reusable NACH</span><span>Modular KYC</span><span>Aditya Birla Capital</span>
+          </div>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-kicker">Kissht (OnEMI) · Aug 2014 – Jul 2019 · Co-Founding Team</span>
+          <h2>Kissht 2.O Lending OS, India’s 1st Scan &amp; Pay POS Wallet &amp; emi-fy ML/NLP</h2>
+          <p>
+            Rising from Digital Analytics Intern to Head of Products &amp; Strategic Tie-ups as a co-founding team member at Kissht (later listed on NSE with a ₹926 crore IPO), Vinay conceptualized India’s first Scan &amp; Pay retail POS credit wallet, launched <strong>Kissht 2.O</strong> (winner of ET Now BFSI <em>Best Lending Tech of the Year</em> and <em>Most Innovative Fintech Product</em>), and spearheaded <strong>emi-fy</strong>—an ML/NLP engine evaluating customer financial health from digital footprints.
+          </p>
+          <div class="arch-tags">
+            <span>ET Now Best Lending Tech</span><span>CB Insights Top 250</span><span>emi-fy NLP AI</span><span>POS BNPL</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Vinay Kumar Singh · Mumbai, Maharashtra, India</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/biography">Biography</a>
+        <a href="/digital-lending">Digital Lending</a>
+        <a href="/honors">Honors</a>
+        <a href="https://www.linkedin.com/in/vinaysinghindia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
