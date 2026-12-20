@@ -2362,6 +2362,7 @@ button {
   inset: 0;
   border-radius: 22px;
   padding: 1.65rem 1.85rem;
+  transform-style: flat;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
@@ -2378,9 +2379,35 @@ button {
   justify-content: space-between;
 }
 
+.metal-face--front {
+  transform: rotateY(0deg) translateZ(2px);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 140ms ease 180ms, visibility 0s linear 180ms;
+}
+
+.metal-card.is-flipped .metal-face--front {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease 120ms, visibility 0s linear 240ms;
+}
+
 .metal-face--back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(2px);
   padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease 120ms, visibility 0s linear 240ms;
+}
+
+.metal-card.is-flipped .metal-face--back {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 140ms ease 180ms, visibility 0s linear 180ms;
 }
 
 .metal-sheen {
@@ -2509,12 +2536,16 @@ button {
 .metal-back-body {
   position: relative;
   z-index: 2;
-  padding: 1.25rem 1.75rem 1.5rem;
+  padding: 1.15rem 1.7rem 1.35rem;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
   flex: 1;
+}
+
+.metal-back-info {
+  min-width: 0;
 }
 
 .metal-back-label {
@@ -2523,7 +2554,8 @@ button {
   font-weight: 700;
   color: var(--gold);
   letter-spacing: 0.08em;
-  margin-top: 0.55rem;
+  text-transform: uppercase;
+  margin-top: 0.65rem;
 }
 
 .metal-back-label:first-child {
@@ -2531,15 +2563,17 @@ button {
 }
 
 .metal-back-info p {
-  margin: 0.15rem 0 0;
-  font-size: 0.78rem;
+  margin: 0.18rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
   color: var(--ink-primary);
 }
 
 .metal-back-url {
   display: inline-block;
-  margin-top: 0.7rem;
-  font-size: 0.76rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--gold-bright);
 }
 
