@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 
   <script type="application/ld+json">
     {
@@ -77,6 +77,8 @@
     .bio-card ul { margin: 0.5rem 0 0; padding-left: 1.2rem; color: var(--ink-secondary); display: grid; gap: 0.45rem; }
     .bio-card li strong { color: var(--ink-primary); }
     .sub-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+    .sub-mobile-home { display: none; padding: 0.44rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: rgba(226,184,107,.14); border: 1px solid rgba(226,184,107,.38); color: var(--gold-bright); }
+    @media (max-width: 900px) { .sub-mobile-home { display: inline-flex; } }
     @media (max-width: 860px) { .sub-hero { grid-template-columns: 1fr; } .sub-portrait { order: -1; max-width: 240px; } }
   </style>
 </head>
@@ -103,6 +105,7 @@
         <a href="/#journey">Journey</a>
         <a href="/#contact" class="nav-cta">Connect</a>
       </nav>
+      <a class="sub-mobile-home" href="/">← Home</a>
     </div>
   </header>
 
