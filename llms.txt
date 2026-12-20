@@ -40,3 +40,9 @@ Vinay Kumar Singh is a digital lending product and P&L leader with 12+ years of 
 - **NEN E-Week Premier Award Winner** (2014) & **Wadhwani NEN E-Leaders Certificate of Leadership**
 - **TATA First Dot National Competition** & **EntrepreNet 2014 Semifinalist** (Founder, *Padhaku Joker*)
 - Featured in **Business Standard** for the Intex Technologies & Kissht EMI Payment Solutions tie-up
+
+## Executive Perspectives & Field Notes
+- [Compliance Is Product Architecture, Not Paperwork](https://vinaykumarsingh.web.app/notes/compliance-as-architecture)
+- [Zero-Leakage Digital Lending: Stopping Mule Accounts Without Killing Conversion](https://vinaykumarsingh.web.app/notes/zero-leakage-lending)
+- [From a Startup Intern's Desk to Bank P&L](https://vinaykumarsingh.web.app/notes/startup-to-bank-pnl)
+- [From Commanding an Armoured NCC Squadron at BHU to Product Ownership](https://vinaykumarsingh.web.app/notes/ncc-to-product-leadership)

@@ -39,5 +39,37 @@
       <pubDate>Sun, 20 Dec 2026 08:45:00 +0530</pubDate>
       <description>IDFC FIRST Bank #ACE Game Changer Award, CMO Asia Top 50 Financial Services Marketing Professional, ET Now World BFSI Best Lending Tech (Kissht 2.0), BHU Major S. L. Dar Silver Medal, Ministry of Defence NCC B &amp; C Certificates (Grade A), and Indian Army Attachment Camp.</description>
     </item>
+
+    <item>
+      <title>Compliance Is Product Architecture, Not Paperwork — Field Note by Vinay Kumar Singh</title>
+      <link>https://vinaykumarsingh.web.app/notes/compliance-as-architecture</link>
+      <guid isPermaLink="true">https://vinaykumarsingh.web.app/notes/compliance-as-architecture</guid>
+      <pubDate>Sun, 20 Dec 2026 11:30:00 +0530</pubDate>
+      <description>Why baking KYC, AML, Digital Lending Governance (DLG), and CERSAI directly into the lending API contract accelerates partner scale and customer trust.</description>
+    </item>
+
+    <item>
+      <title>Zero-Leakage Digital Lending: Stopping Mule Accounts Without Killing Conversion — Vinay Kumar Singh</title>
+      <link>https://vinaykumarsingh.web.app/notes/zero-leakage-lending</link>
+      <guid isPermaLink="true">https://vinaykumarsingh.web.app/notes/zero-leakage-lending</guid>
+      <pubDate>Sun, 20 Dec 2026 11:30:00 +0530</pubDate>
+      <description>How layered anti-mule telemetry, account-takeover defense, and real-time journey observability safeguard digital lending P&amp;L at origination.</description>
+    </item>
+
+    <item>
+      <title>From a Startup Intern’s Desk to Bank P&amp;L — Lessons Across Kissht, Aditya Birla &amp; FIRSTmoney</title>
+      <link>https://vinaykumarsingh.web.app/notes/startup-to-bank-pnl</link>
+      <guid isPermaLink="true">https://vinaykumarsingh.web.app/notes/startup-to-bank-pnl</guid>
+      <pubDate>Sun, 20 Dec 2026 11:30:00 +0530</pubDate>
+      <description>Lessons from twelve years across Kissht's co-founding growth, Aditya Birla Finance's cross-sell engine, and leading native D2C personal loans on FIRSTmoney at IDFC FIRST Bank.</description>
+    </item>
+
+    <item>
+      <title>From Commanding an Armoured NCC Squadron at BHU to Product Ownership — Vinay Kumar Singh</title>
+      <link>https://vinaykumarsingh.web.app/notes/ncc-to-product-leadership</link>
+      <guid isPermaLink="true">https://vinaykumarsingh.web.app/notes/ncc-to-product-leadership</guid>
+      <pubDate>Sun, 20 Dec 2026 11:30:00 +0530</pubDate>
+      <description>How serving as Senior Under Officer in the 3 UP Armoured Squadron NCC at Banaras Hindu University and 84 Armoured Regiment attachment shaped banking &amp; fintech leadership.</description>
+    </item>
   </channel>
 </rss>

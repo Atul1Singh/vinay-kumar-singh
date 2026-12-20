@@ -19,6 +19,12 @@ With over 12 years across Indian retail banking and consumer fintech, his leader
 - **Kissht / OnEMI (2014 – 2019 · Co-Founding Team Member):** Head — Products & Strategic Tie-ups; launched India's first Scan & Pay POS credit wallet, *Kissht 2.O* (ET Now Best Lending Tech of the Year), and *emi-fy* (NLP/ML credit-health model). Honored among **India's Top 50 Financial Services Marketing Professionals** (CMO Asia & World Marketing Congress).
 - **Banaras Hindu University (BHU) NCC & Education:** Senior Under Officer (3 UP Armoured Squadron NCC, BHU), **Major S. L. Dar Silver Medal** (Best NCC Cadet), Ministry of Defence NCC 'B' & 'C' Certificates ('A' Grade), **INSEAD Singapore** (*DigiVision*), **MBA Marketing (ITM Business School Kharghar)** & Visiting Faculty since 2015, and Volunteer at **Dharma Bharthi Mission**.
 
+## Executive Perspectives & Field Notes
+- [Compliance Is Product Architecture, Not Paperwork](https://vinaykumarsingh.web.app/notes/compliance-as-architecture)
+- [Zero-Leakage Digital Lending: Stopping Mule Accounts Without Killing Conversion](https://vinaykumarsingh.web.app/notes/zero-leakage-lending)
+- [From a Startup Intern's Desk to Bank P&L](https://vinaykumarsingh.web.app/notes/startup-to-bank-pnl)
+- [From Commanding an Armoured NCC Squadron at BHU to Product Ownership](https://vinaykumarsingh.web.app/notes/ncc-to-product-leadership)
+
 ## Technical Highlights
 - Zero-framework semantic HTML5, modern CSS3, and real-time 3D interactive canvas & tilt choreography
 - 100% WebP-optimized media with Hero LCP preloading and Firebase Global CDN caching

@@ -1,0 +1,217 @@
+/* Editorial Reading Room Styles for /notes/* (extends ../styles.css) */
+.note-main {
+  padding: 7.4rem 0 4.5rem;
+}
+
+.note-shell {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.note-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.35rem;
+}
+
+.note-crumb a:hover {
+  color: var(--gold-bright);
+}
+
+.note-header {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 2.25rem;
+}
+
+.note-title {
+  margin: 0.6rem 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.05rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.note-dek {
+  margin: 0 0 1.4rem;
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+}
+
+.note-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.note-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.note-author img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  border: 1.5px solid var(--border-gold);
+}
+
+.note-author strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+}
+
+.note-author span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.note-share-btn {
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  background: rgba(226, 184, 107, 0.12);
+  border: 1px solid var(--border-gold);
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.note-share-btn:hover {
+  background: rgba(226, 184, 107, 0.24);
+  transform: translateY(-1px);
+}
+
+.note-prose {
+  font-size: 1.03rem;
+  line-height: 1.82;
+  color: var(--ink-secondary);
+}
+
+.note-prose p {
+  margin: 0 0 1.35rem;
+}
+
+.note-prose strong {
+  color: var(--ink-primary);
+}
+
+.note-prose h2 {
+  margin: 2.3rem 0 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.38rem, 2.4vw, 1.75rem);
+  line-height: 1.24;
+  color: var(--gold-bright);
+}
+
+.note-prose ul {
+  margin: 0 0 1.45rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.note-prose li::marker {
+  color: var(--gold);
+}
+
+.note-callout {
+  margin: 2rem 0;
+  padding: 1.35rem 1.55rem;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(226, 184, 107, 0.11), rgba(13, 19, 29, 0.92));
+  border: 1px solid var(--border-gold);
+  color: var(--ink-primary);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.note-callout strong {
+  display: block;
+  color: var(--gold-bright);
+  margin-bottom: 0.35rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.note-related {
+  margin-top: 3.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.note-related h3 {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--ink-primary);
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.related-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(14, 21, 33, 0.78);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 220ms ease, transform 220ms ease;
+}
+
+.related-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.related-card span {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+
+.related-card strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.sub-mobile-home {
+  display: none;
+  padding: 0.44rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgba(226, 184, 107, 0.14);
+  border: 1px solid rgba(226, 184, 107, 0.38);
+  color: var(--gold-bright);
+}
+
+@media (max-width: 900px) {
+  .sub-mobile-home { display: inline-flex; }
+}
+
+@media (max-width: 640px) {
+  .related-grid { grid-template-columns: 1fr; }
+}

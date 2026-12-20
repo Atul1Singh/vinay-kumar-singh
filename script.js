@@ -97,7 +97,7 @@
   }
 
   const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
-  const observedSections = ['story', 'systems', 'journey', 'vault', 'voices', 'contact']
+  const observedSections = ['story', 'systems', 'journey', 'vault', 'perspectives', 'voices', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -498,10 +498,79 @@
   const labProofSub = document.getElementById('lab-proof-sub');
 
   let activeLightboxIdForLab = 'ace-award';
+  let activeSystemKey = 'firstmoney';
+  let activeSimMode = 'prime';
 
-  function renderSystem(key) {
+  const SIM_PROFILES = {
+    prime: {
+      system: 'firstmoney',
+      outcome: 'STP Approved · Zero Manual Touch · Healthy Unit Economics',
+      isBlocked: false,
+      nodeStates: ['sim-passed', 'sim-passed', 'sim-passed', 'sim-passed'],
+      nodeBadges: ['Verified', 'eKYC Clear', 'Limit Issued', 'Disbursed'],
+      inspectorTag: 'Live Flow · Prime NTB STP (FIRSTmoney)',
+      inspectorDetail: 'Clean new-to-bank customer completes automated eKYC, AML, bureau risk underwriting, DLG disclosure, and instant STP disbursal with zero manual ops.'
+    },
+    fraud: {
+      system: 'fraud-rail',
+      outcome: 'Intercepted at Stage 02 · ₹0 Leakage · Portfolio Protected',
+      isBlocked: true,
+      nodeStates: ['sim-passed', 'sim-blocked', 'sim-sealed', 'sim-sealed'],
+      nodeBadges: ['Ingested', 'Mule Blocked', 'Halted', 'Protected'],
+      inspectorTag: 'Zero-Leakage Shield · Pre-Sanction Block',
+      inspectorDetail: 'Suspicious account-takeover & mule-account telemetry flagged in real time during Stage 02; sanction and disbursal rails stay locked so zero capital leaks from the P&L.'
+    },
+    xsell: {
+      system: 'abfl',
+      outcome: 'KYC & NACH Reused · Lower CAC · Instant Cross-Sell',
+      isBlocked: false,
+      nodeStates: ['sim-fast', 'sim-fast', 'sim-fast', 'sim-passed'],
+      nodeBadges: ['Pre-Qualified', 'KYC Reused', 'NACH Active', 'Top-Up Live'],
+      inspectorTag: 'Lifecycle Growth · Cohort Cross-Sell & Reusable NACH',
+      inspectorDetail: 'Returning cohort customer skips repeat KYC uploads and mandate registration via modular KYC and reusable NACH rails—maximizing conversion and lifetime P&L margin.'
+    }
+  };
+
+  const simOutcomeEl = document.getElementById('sim-outcome');
+  const simPulseDot = document.getElementById('sim-pulse-dot');
+  const simPills = Array.from(document.querySelectorAll('.sim-pill'));
+
+  function applySimOverlay(mode) {
+    activeSimMode = mode;
+    const sim = SIM_PROFILES[mode];
+    if (!sim || !pipelineEl) return;
+
+    simPills.forEach((p) => p.classList.toggle('is-active', p.dataset.sim === mode));
+    if (simOutcomeEl) {
+      simOutcomeEl.textContent = sim.outcome;
+      simOutcomeEl.classList.toggle('is-blocked', sim.isBlocked);
+    }
+    if (simPulseDot) {
+      simPulseDot.classList.toggle('is-alert', sim.isBlocked);
+    }
+
+    const nodeBtns = Array.from(pipelineEl.querySelectorAll('.iso-node'));
+    nodeBtns.forEach((btn, idx) => {
+      btn.classList.remove('sim-passed', 'sim-blocked', 'sim-sealed', 'sim-fast');
+      const cls = sim.nodeStates[idx];
+      if (cls) btn.classList.add(cls);
+      let badge = btn.querySelector('.iso-status-chip');
+      if (!badge) {
+        badge = document.createElement('em');
+        badge.className = 'iso-status-chip';
+        btn.appendChild(badge);
+      }
+      badge.textContent = sim.nodeBadges[idx] || '';
+    });
+
+    if (inspectorTag) inspectorTag.textContent = sim.inspectorTag;
+    if (inspectorDetail) inspectorDetail.textContent = sim.inspectorDetail;
+  }
+
+  function renderSystem(key, keepSim = false) {
     const sys = SYSTEMS[key];
     if (!sys || !pipelineEl) return;
+    activeSystemKey = key;
 
     labOrgLabel.textContent = sys.org;
     labYearLabel.textContent = sys.year;
@@ -539,7 +608,32 @@
       btn.addEventListener('click', () => selectNode(Number(btn.dataset.nodeIdx)));
     });
     selectNode(0);
+
+    if (keepSim) {
+      applySimOverlay(activeSimMode);
+    } else {
+      const defaultMode = key === 'fraud-rail' ? 'fraud' : key === 'abfl' ? 'xsell' : 'prime';
+      applySimOverlay(defaultMode);
+    }
   }
+
+  simPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const mode = pill.dataset.sim;
+      const targetSys = SIM_PROFILES[mode]?.system;
+      if (targetSys && targetSys !== activeSystemKey) {
+        document.querySelectorAll('.sys-tab').forEach((t) => {
+          const active = t.dataset.system === targetSys;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        activeSimMode = mode;
+        renderSystem(targetSys, true);
+      } else {
+        applySimOverlay(mode);
+      }
+    });
+  });
 
   document.querySelectorAll('.sys-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -945,5 +1039,98 @@
   ['download-vcard-hero', 'download-vcard-footer'].forEach((id) => {
     const btn = document.getElementById(id);
     if (btn) btn.addEventListener('click', downloadVCard);
+  });
+
+  /* =========================================================================
+     11. LIVE MUMBAI (IST) CLOCK & EXECUTIVE ⌘K QUICK COMMAND PALETTE
+     ========================================================================= */
+  const mumbaiClock = document.getElementById('mumbai-clock');
+  if (mumbaiClock) {
+    const updateIST = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).format(new Date());
+        mumbaiClock.textContent = `${formatted} IST`;
+      } catch {
+        mumbaiClock.textContent = 'IST';
+      }
+    };
+    updateIST();
+    setInterval(updateIST, 30000);
+  }
+
+  const cmdModal = document.getElementById('cmd-modal');
+  const cmdInput = document.getElementById('cmd-input');
+  const cmdBackdrop = document.getElementById('cmd-backdrop');
+  const cmdClose = document.getElementById('cmd-close');
+  const openCmdBtn = document.getElementById('open-cmd-palette');
+  const cmdItems = Array.from(document.querySelectorAll('.cmd-item'));
+
+  const openCmd = () => {
+    if (!cmdModal) return;
+    cmdModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (cmdInput) {
+      cmdInput.value = '';
+      cmdItems.forEach((i) => { i.hidden = false; });
+      setTimeout(() => cmdInput.focus(), 20);
+    }
+  };
+
+  const closeCmd = () => {
+    if (!cmdModal || cmdModal.hidden) return;
+    cmdModal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  if (openCmdBtn) openCmdBtn.addEventListener('click', openCmd);
+  if (cmdClose) cmdClose.addEventListener('click', closeCmd);
+  if (cmdBackdrop) cmdBackdrop.addEventListener('click', closeCmd);
+
+  if (cmdInput) {
+    cmdInput.addEventListener('input', () => {
+      const q = cmdInput.value.trim().toLowerCase();
+      cmdItems.forEach((item) => {
+        item.hidden = q.length > 0 && !item.textContent.toLowerCase().includes(q);
+      });
+    });
+  }
+
+  cmdItems.forEach((item) => {
+    item.addEventListener('click', async () => {
+      const action = item.dataset.cmd || '';
+      closeCmd();
+      if (action.startsWith('scroll:')) {
+        const target = document.querySelector(action.slice(7));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      } else if (action.startsWith('nav:')) {
+        window.location.href = action.slice(4);
+      } else if (action.startsWith('external:')) {
+        window.open(action.slice(9), '_blank', 'noopener,noreferrer');
+      } else if (action === 'copy-email') {
+        try {
+          await navigator.clipboard.writeText('vinaysingh151291@gmail.com');
+          showToast('Copied email: vinaysingh151291@gmail.com');
+        } catch {
+          showToast('vinaysingh151291@gmail.com');
+        }
+      } else if (action === 'vcard') {
+        downloadVCard();
+      }
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdModal && !cmdModal.hidden) closeCmd();
+      else openCmd();
+    } else if (e.key === 'Escape' && cmdModal && !cmdModal.hidden) {
+      closeCmd();
+    }
   });
 })();
