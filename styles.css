@@ -12,13 +12,13 @@
   --bg-glass-strong: rgba(12, 18, 28, 0.88);
 
   --ink-primary: #f4efe6;
-  --ink-secondary: #a4b0c2;
-  --ink-muted: #768499;
+  --ink-secondary: #b0bccd;
+  --ink-muted: #8492a6;
 
-  --gold: #e2b86b;
-  --gold-bright: #f6d99a;
-  --gold-dim: rgba(226, 184, 107, 0.22);
-  --gold-glow: rgba(226, 184, 107, 0.34);
+  --gold: #dfb466;
+  --gold-bright: #efd49d;
+  --gold-dim: rgba(223, 180, 102, 0.2);
+  --gold-glow: rgba(223, 180, 102, 0.24);
 
   --crimson: #b8293d;
   --crimson-soft: rgba(184, 41, 61, 0.28);
@@ -127,7 +127,7 @@ button {
   height: 100%;
   width: 0%;
   background: linear-gradient(90deg, var(--crimson), var(--gold), var(--gold-bright));
-  box-shadow: 0 0 12px var(--gold-glow);
+  box-shadow: 0 0 6px rgba(223, 180, 102, 0.22);
   transition: width 80ms linear;
 }
 
@@ -141,7 +141,7 @@ button {
   border-radius: 50%;
   pointer-events: none;
   z-index: 1;
-  background: radial-gradient(circle, rgba(226, 184, 107, 0.085) 0%, rgba(184, 41, 61, 0.03) 42%, transparent 70%);
+  background: radial-gradient(circle, rgba(223, 180, 102, 0.05) 0%, rgba(184, 41, 61, 0.02) 42%, transparent 70%);
   transform: translate3d(-999px, -999px, 0);
   will-change: transform;
   opacity: 0;
@@ -245,11 +245,10 @@ button {
   height: 6px;
   margin-left: -3px;
   border-radius: 50%;
-  background: #ff647d;
+  background: #f25570;
   box-shadow:
-    0 0 8px #ff4d6a,
-    0 0 16px rgba(225, 45, 75, 0.9),
-    0 0 24px rgba(184, 41, 61, 0.65);
+    0 0 6px rgba(242, 85, 112, 0.85),
+    0 0 12px rgba(205, 45, 72, 0.55);
 }
 
 @keyframes medallionOrbit {
@@ -354,15 +353,16 @@ button {
   margin-left: 0.4rem;
   padding: 0.5rem 1.05rem;
   color: #070a10;
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  background: linear-gradient(135deg, #ecd096 0%, #d8ae62 65%, #bf8f42 100%);
   font-weight: 700;
-  box-shadow: 0 6px 22px rgba(226, 184, 107, 0.28);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .site-nav a.nav-cta:hover,
 .site-nav a.nav-cta.is-active {
   color: #070a10;
-  background: linear-gradient(135deg, #fff0c8, var(--gold-bright));
+  background: linear-gradient(135deg, #f3dca8 0%, #e1b86d 70%, #c89748 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(223, 180, 102, 0.18);
   transform: translateY(-1px);
 }
 
@@ -458,15 +458,16 @@ button {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 65%, #c59442 100%);
+  background: linear-gradient(135deg, #ecd096 0%, #d8ae62 65%, #be8e40 100%);
   color: #070a10;
   font-weight: 700;
-  box-shadow: 0 10px 30px rgba(226, 184, 107, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.34);
 }
 
 .btn-gold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(226, 184, 107, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  background: linear-gradient(135deg, #f3dca8 0%, #e1b86d 65%, #c79647 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 18px rgba(223, 180, 102, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 .btn-glass {
@@ -580,7 +581,7 @@ button {
 
 .display-surname {
   display: block;
-  background: linear-gradient(115deg, #fff3d2 0%, var(--gold) 52%, #b58233 100%);
+  background: linear-gradient(115deg, #f2daa4 0%, var(--gold) 54%, #bc8b3f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1182,9 +1183,9 @@ button {
 }
 
 .sim-pill--shield.is-active {
-  color: #fff;
-  background: linear-gradient(135deg, #d83a52, var(--crimson));
-  box-shadow: 0 0 18px rgba(184, 41, 61, 0.45);
+  color: #f9edf0;
+  background: linear-gradient(135deg, #c9374e, var(--crimson));
+  box-shadow: 0 4px 14px rgba(184, 41, 61, 0.28);
 }
 
 .sim-outcome {
@@ -1210,9 +1211,9 @@ button {
 }
 
 .iso-node.sim-blocked {
-  border-color: rgba(235, 58, 86, 0.85);
-  background: linear-gradient(160deg, rgba(64, 14, 24, 0.92), rgba(16, 10, 14, 0.96));
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(235, 58, 86, 0.34);
+  border-color: rgba(218, 72, 95, 0.58);
+  background: linear-gradient(160deg, rgba(52, 14, 22, 0.9), rgba(14, 10, 14, 0.96));
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6), 0 0 18px rgba(184, 41, 61, 0.2);
 }
 
 .iso-node.sim-sealed {
@@ -1253,8 +1254,8 @@ button {
 }
 
 .pulse-dot.is-alert {
-  background: #ff5c75;
-  box-shadow: 0 0 14px rgba(235, 58, 86, 0.9);
+  background: #e2586e;
+  box-shadow: 0 0 8px rgba(218, 72, 95, 0.55);
 }
 
 /* 3D Isometric Node Pipeline */
