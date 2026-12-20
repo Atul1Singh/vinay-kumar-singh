@@ -164,28 +164,36 @@
       }
     }
 
-    // Live transaction pulses racing across 3D edges
-    const pulses = Array.from({ length: 14 }, (_, idx) => ({
+    // Live high-velocity transaction comets racing across 3D edges
+    const pulses = Array.from({ length: 24 }, (_, idx) => ({
       edge: edges[idx % edges.length],
       t: Math.random(),
-      speed: 0.005 + Math.random() * 0.008,
-      crimson: idx % 4 === 0
+      speed: 0.0085 + Math.random() * 0.012,
+      crimson: idx % 3 === 0
     }));
 
-    // Depth-sorted starfield particles
-    const stars = Array.from({ length: 85 }, () => {
+    // Waving, twinkling depth-sorted starfield particles
+    const stars = Array.from({ length: 110 }, () => {
       const theta = Math.random() * Math.PI * 2;
       const u = Math.random() * 2 - 1;
-      const r = 1.45 + Math.random() * 1.45;
+      const r = 1.35 + Math.random() * 1.55;
       const s = Math.sqrt(1 - u * u);
       return {
         x: r * s * Math.cos(theta),
         y: r * s * Math.sin(theta),
         z: r * u,
-        size: 0.9 + Math.random() * 1.8,
-        gold: Math.random() > 0.35
+        size: 0.95 + Math.random() * 2.0,
+        phase: Math.random() * Math.PI * 2,
+        gold: Math.random() > 0.28,
+        crimson: Math.random() < 0.14
       };
     });
+
+    // Outward-expanding growth ripples triggered at peak
+    const ripples = [
+      { progress: 0.15, crimson: false },
+      { progress: 0.65, crimson: true }
+    ];
 
     // Orbital ring points
     const buildRing = (radius, count, tiltX, tiltZ) => {
@@ -253,7 +261,7 @@
       const z2 = pt.y * sinX + z1 * cosX;
 
       const fov = 4.2;
-      const depth = fov / (fov - z2);
+      const depth = Math.max(0.25, fov / Math.max(0.65, fov - z2));
       return {
         x: cx + x1 * scale * depth,
         y: cy + y2 * scale * depth,
@@ -262,7 +270,7 @@
       };
     };
 
-    const drawRing = (ring, rx, ry, scale, cx, cy, strokeStyle) => {
+    const drawRing = (ring, rx, ry, scale, cx, cy, strokeStyle, lineWidth = 1) => {
       ctx.beginPath();
       ring.forEach((p, idx) => {
         const pr = project(p, rx, ry, scale, cx, cy);
@@ -271,65 +279,107 @@
       });
       ctx.closePath();
       ctx.strokeStyle = strokeStyle;
-      ctx.lineWidth = 1;
+      ctx.lineWidth = lineWidth;
       ctx.stroke();
     };
 
-    const renderFrame = () => {
+    let lastNow = 0;
+
+    const renderFrame = (now = 0) => {
+      const dt = lastNow ? Math.min(2.2, Math.max(0.4, (now - lastNow) / 16.667)) : 1;
+      lastNow = now;
+
       if (running) {
         ctx.clearRect(0, 0, width, height);
 
         const scrollWarp = Math.min(1, window.scrollY / Math.max(500, window.innerHeight));
+        // Accelerating growth-wave that surges sharply faster as it hits its peak
+        const rawWave = prefersReducedMotion ? 0.35 : (Math.sin(now * 0.00185) + 1) * 0.5;
+        const peak = Math.pow(rawWave, 2.2);
+        const surge = Math.pow(rawWave, 3.6);
+
         if (!prefersReducedMotion && !dragActive) {
-          rotY += 0.0028 + velY * 0.92;
-          rotX += 0.0009 + velX * 0.92;
-          velX *= 0.92;
-          velY *= 0.92;
+          rotY += (0.004 + peak * 0.009 + surge * 0.0075) * dt + velY * 0.92;
+          rotX += (0.0013 + peak * 0.0028 + surge * 0.0024) * dt + velX * 0.92;
+          velX *= Math.pow(0.92, dt);
+          velY *= Math.pow(0.92, dt);
         }
 
         const rx = rotX + targetMY + scrollWarp * 0.7;
         const ry = rotY + targetMX + scrollWarp * 1.15;
-        const scale = Math.min(width, height) * (0.28 + scrollWarp * 0.14);
+        const baseScale = Math.min(width, height) * (0.28 + scrollWarp * 0.14);
+        const scale = baseScale * (1 + peak * 0.14 + surge * 0.09);
         const cx = width > 900 ? width * 0.69 : width * 0.5;
         const cy = width > 900 ? height * 0.5 : height * 0.34;
 
-        // Draw Depth Stars
+        // Draw Expanding Outward Growth Ripples (accelerate sharply at peak)
+        if (!prefersReducedMotion) {
+          ripples.forEach((rp) => {
+            rp.progress += (0.0042 + peak * 0.0085 + surge * 0.009) * dt;
+            if (rp.progress > 1) rp.progress = 0;
+            const eased = Math.pow(rp.progress, 0.78);
+            const r = baseScale * (0.65 + eased * 1.62);
+            const fade = Math.sin(rp.progress * Math.PI) * (0.14 + peak * 0.16 + surge * 0.12);
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = rp.crimson
+              ? `rgba(225, 58, 86, ${fade})`
+              : `rgba(242, 206, 134, ${fade})`;
+            ctx.lineWidth = 1 + peak * 0.75 + surge * 0.5;
+            ctx.stroke();
+          });
+        }
+
+        // Draw Waving & Twinkling Depth Stars (expand & bloom faster at peak)
         for (const s of stars) {
-          const p = project(s, rx * 0.6, ry * 0.6, scale, cx, cy);
-          const alpha = Math.max(0.08, Math.min(0.65, (p.z + 2.5) / 4.2));
-          ctx.fillStyle = s.gold
-            ? `rgba(226, 184, 107, ${alpha * 0.72})`
-            : `rgba(244, 239, 230, ${alpha * 0.42})`;
+          const wave = prefersReducedMotion ? 0 : Math.sin(now * 0.0038 + s.phase) * (0.055 + surge * 0.05);
+          const boosted = {
+            x: s.x * (1 + wave + peak * 0.08 + surge * 0.07),
+            y: s.y * (1 + wave + peak * 0.08 + surge * 0.07),
+            z: s.z * (1 + wave + peak * 0.08 + surge * 0.07)
+          };
+          const p = project(boosted, rx * 0.65, ry * 0.65, scale, cx, cy);
+          const twinkle = prefersReducedMotion ? 0.8 : 0.45 + 0.55 * ((Math.sin(now * 0.0062 + s.phase) + 1) * 0.5);
+          const alpha = Math.max(0.1, Math.min(0.96, ((p.z + 2.5) / 4.2) * (0.62 + peak * 0.55 + surge * 0.35) * twinkle));
+          const rad = s.size * p.depth * (0.65 + peak * 0.42 + surge * 0.32);
+
+          if (s.crimson) {
+            ctx.fillStyle = `rgba(255, 110, 135, ${alpha * 0.85})`;
+          } else if (s.gold) {
+            ctx.fillStyle = `rgba(246, 217, 154, ${alpha * 0.88})`;
+          } else {
+            ctx.fillStyle = `rgba(244, 239, 230, ${alpha * 0.58})`;
+          }
           ctx.beginPath();
-          ctx.arc(p.x, p.y, s.size * p.depth * 0.68, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Draw Dual Orbital Credit Rails
-        drawRing(ringA, rx, ry, scale, cx, cy, 'rgba(226, 184, 107, 0.24)');
-        drawRing(ringB, rx * 0.9, -ry * 0.85, scale, cx, cy, 'rgba(184, 41, 61, 0.25)');
+        // Draw Dual Orbital Credit Rails (glow brighter & slightly bolder at peak)
+        drawRing(ringA, rx, ry, scale, cx, cy, `rgba(235, 198, 124, ${(0.22 + peak * 0.34).toFixed(3)})`, 1 + peak * 0.7);
+        drawRing(ringB, rx * 0.9, -ry * 0.85, scale, cx, cy, `rgba(210, 52, 78, ${(0.22 + peak * 0.32).toFixed(3)})`, 1 + peak * 0.65);
 
         // Project Lattice Nodes
         const projVerts = rawVerts.map((v) => project(v, rx, ry, scale, cx, cy));
 
-        // Draw Lattice Edges
+        // Draw Connected Lattice Edges (illuminate dynamically toward peak)
         edges.forEach(([a, b]) => {
           const pa = projVerts[a];
           const pb = projVerts[b];
           const avgZ = (pa.z + pb.z) * 0.5;
-          const alpha = Math.max(0.06, Math.min(0.38, (avgZ + 1.4) * 0.16));
+          const alpha = Math.max(0.08, Math.min(0.62, (avgZ + 1.45) * (0.16 + peak * 0.16)));
           ctx.beginPath();
           ctx.moveTo(pa.x, pa.y);
           ctx.lineTo(pb.x, pb.y);
-          ctx.strokeStyle = `rgba(226, 184, 107, ${alpha})`;
-          ctx.lineWidth = avgZ > 0 ? 1.15 : 0.7;
+          ctx.strokeStyle = `rgba(235, 198, 124, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = (avgZ > 0 ? 1.2 : 0.75) + peak * 0.55;
           ctx.stroke();
         });
 
-        // Draw Animated Credit Transaction Pulses
+        // Draw High-Velocity Credit Comets with Tapered Glowing Tails
         pulses.forEach((pl) => {
           if (!prefersReducedMotion) {
-            pl.t += pl.speed;
+            pl.t += pl.speed * (1.2 + peak * 1.9 + surge * 1.6) * dt;
             if (pl.t > 1) {
               pl.t = 0;
               pl.edge = edges[Math.floor(Math.random() * edges.length)];
@@ -337,30 +387,68 @@
           }
           const va = rawVerts[pl.edge[0]];
           const vb = rawVerts[pl.edge[1]];
-          const pt = {
+          const headPt = {
             x: va.x + (vb.x - va.x) * pl.t,
             y: va.y + (vb.y - va.y) * pl.t,
             z: va.z + (vb.z - va.z) * pl.t
           };
-          const p = project(pt, rx, ry, scale, cx, cy);
-          const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 9 * p.depth);
+          const tailT = Math.max(0, pl.t - (0.16 + peak * 0.12));
+          const tailPt = {
+            x: va.x + (vb.x - va.x) * tailT,
+            y: va.y + (vb.y - va.y) * tailT,
+            z: va.z + (vb.z - va.z) * tailT
+          };
+          const p = project(headPt, rx, ry, scale, cx, cy);
+          const ptTail = project(tailPt, rx, ry, scale, cx, cy);
+
+          // Luminous comet streak along the connected edge
+          const streak = ctx.createLinearGradient(ptTail.x, ptTail.y, p.x, p.y);
           if (pl.crimson) {
-            glow.addColorStop(0, 'rgba(255, 120, 140, 0.95)');
+            streak.addColorStop(0, 'rgba(184, 41, 61, 0)');
+            streak.addColorStop(1, `rgba(255, 120, 142, ${(0.72 + peak * 0.28).toFixed(2)})`);
+          } else {
+            streak.addColorStop(0, 'rgba(226, 184, 107, 0)');
+            streak.addColorStop(1, `rgba(255, 242, 204, ${(0.75 + peak * 0.25).toFixed(2)})`);
+          }
+          ctx.beginPath();
+          ctx.moveTo(ptTail.x, ptTail.y);
+          ctx.lineTo(p.x, p.y);
+          ctx.strokeStyle = streak;
+          ctx.lineWidth = (1.6 + peak * 1.1) * p.depth;
+          ctx.stroke();
+
+          // Glowing comet head flare
+          const radius = (8.5 + peak * 5.5) * p.depth;
+          const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
+          if (pl.crimson) {
+            glow.addColorStop(0, 'rgba(255, 145, 162, 1)');
+            glow.addColorStop(0.4, 'rgba(215, 52, 78, 0.55)');
             glow.addColorStop(1, 'rgba(184, 41, 61, 0)');
           } else {
-            glow.addColorStop(0, 'rgba(255, 240, 198, 0.95)');
+            glow.addColorStop(0, 'rgba(255, 248, 224, 1)');
+            glow.addColorStop(0.4, 'rgba(235, 198, 124, 0.55)');
             glow.addColorStop(1, 'rgba(226, 184, 107, 0)');
           }
           ctx.fillStyle = glow;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 9 * p.depth, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        // Draw Lattice Vertices
+        // Draw Lattice Vertex Star Flares (bloom brighter at peak)
         projVerts.forEach((p) => {
-          const r = Math.max(1.8, 3.2 * p.depth);
-          ctx.fillStyle = p.z > 0 ? 'rgba(246, 217, 154, 0.9)' : 'rgba(226, 184, 107, 0.35)';
+          const r = Math.max(2, (3.2 + peak * 2.1) * p.depth);
+          if (p.z > 0) {
+            const haloR = r * (3.2 + peak * 2.2);
+            const vGlow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
+            vGlow.addColorStop(0, `rgba(255, 244, 210, ${(0.75 + peak * 0.25).toFixed(2)})`);
+            vGlow.addColorStop(1, 'rgba(226, 184, 107, 0)');
+            ctx.fillStyle = vGlow;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = p.z > 0 ? 'rgba(255, 244, 210, 0.96)' : 'rgba(226, 184, 107, 0.4)';
           ctx.beginPath();
           ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
           ctx.fill();
@@ -368,7 +456,7 @@
       }
       if (!prefersReducedMotion) requestAnimationFrame(renderFrame);
     };
-    renderFrame();
+    requestAnimationFrame(renderFrame);
   }
 
   /* =========================================================================
