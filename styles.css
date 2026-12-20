@@ -648,7 +648,8 @@ button {
   height: 22px;
   border-radius: 50%;
   object-fit: cover;
-  background: #fff;
+  background: rgba(244, 239, 230, 0.9);
+  filter: brightness(0.93) contrast(1.04);
 }
 
 /* 3D Multi-Layer Spatial Portrait Monolith */
@@ -769,7 +770,7 @@ button {
 
 .float-badge--bottom-right {
   right: -0.95rem;
-  bottom: -0.85rem;
+  bottom: 0.1rem;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.08rem;
@@ -840,6 +841,7 @@ button {
   line-height: 1.14;
   letter-spacing: -0.015em;
   color: var(--ink-primary);
+  text-wrap: balance;
 }
 
 .section-head {
@@ -869,7 +871,7 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(2.5rem, 5vw, 4.5rem);
-  align-items: center;
+  align-items: start;
 }
 
 .story-lead {
@@ -920,7 +922,8 @@ button {
 
 /* Staggered 3D Photo Collage */
 .story-collage {
-  position: relative;
+  position: sticky;
+  top: 6rem;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: auto auto;
@@ -952,8 +955,8 @@ button {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 1.15rem 1rem 0.9rem;
-  background: linear-gradient(180deg, transparent, rgba(6, 9, 15, 0.92) 55%);
+  padding: 2.2rem 1rem 0.9rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 9, 15, 0.86) 44%, rgba(6, 9, 15, 0.98) 100%);
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -973,6 +976,12 @@ button {
   grid-column: 1 / 7;
   grid-row: 1 / 3;
   aspect-ratio: 3 / 4.1;
+}
+
+.collage-card--primary img {
+  object-position: center 14%;
+  transform: scale(1.14);
+  transform-origin: center top;
 }
 
 .collage-card--secondary {
@@ -1185,13 +1194,14 @@ button {
 }
 
 .sim-pill {
-  padding: 0.32rem 0.72rem;
+  padding: 0.34rem 0.78rem;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-subtle);
+  background: rgba(8, 12, 20, 0.78);
+  border: 1px solid rgba(244, 239, 230, 0.14);
+  backdrop-filter: blur(8px);
   transition: all 200ms ease;
 }
 
@@ -1252,8 +1262,9 @@ button {
 
 .iso-status-chip {
   display: inline-block;
-  margin-top: 0.55rem;
-  padding: 0.16rem 0.48rem;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.18rem 0.52rem;
   border-radius: 6px;
   font-size: 0.68rem;
   font-weight: 700;
@@ -1296,6 +1307,8 @@ button {
 
 .iso-node {
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding: 1.1rem 0.95rem;
   border-radius: 18px;
   text-align: left;
@@ -1389,6 +1402,7 @@ button {
   font-size: 0.76rem;
   color: var(--ink-secondary);
   line-height: 1.45;
+  margin-bottom: 0.65rem;
 }
 
 .node-inspector {
@@ -1638,7 +1652,20 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 14%;
+}
+
+.cf-media--doc {
+  display: grid;
+  place-items: center;
+  padding: 0.9rem 0.9rem 3.1rem;
+  background: radial-gradient(circle at 50% 42%, #151f2f, #06090f);
+}
+
+.cf-media--doc img {
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
 }
 
 .cf-era {
@@ -1818,16 +1845,24 @@ button {
   transition: transform 480ms var(--ease-out);
 }
 
-/* Official Certificates display cleanly inside museum velvet frames without cropping signatures */
-.vault-card[data-category*="certificates"]:not(.vault-card--wide) .vault-img-wrap {
-  padding: 0.7rem;
+/* Official Certificates & Landscape Press Graphics display cleanly inside museum velvet frames without cropping headlines or signatures */
+.vault-card[data-category*="certificates"] .vault-img-wrap,
+.vault-card[data-frame="contain"] .vault-img-wrap {
+  padding: 0.75rem;
   background: radial-gradient(circle at 50% 40%, #172030, #070a10);
 }
 
-.vault-card[data-category*="certificates"]:not(.vault-card--wide) .vault-img-wrap img {
+.vault-card[data-category*="certificates"] .vault-img-wrap img,
+.vault-card[data-frame="contain"] .vault-img-wrap img {
   object-fit: contain;
   border-radius: 10px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+.vault-card[data-frame="contain"] .vault-badge {
+  top: auto;
+  bottom: 0.65rem;
+  left: 0.75rem;
 }
 
 .vault-card:hover .vault-img-wrap img {
@@ -1931,17 +1966,20 @@ button {
   flex-shrink: 0;
 }
 
-.press-badge {
+.mini-proof .press-badge {
   width: 64px;
   height: 48px;
+  margin-top: 0;
   border-radius: 8px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(145deg, var(--crimson), #6e1522);
   color: #fff;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.15rem;
+  line-height: 1;
   flex-shrink: 0;
 }
 
@@ -1951,7 +1989,7 @@ button {
   color: var(--ink-primary);
 }
 
-.mini-proof span {
+.mini-proof > div span {
   display: block;
   font-size: 0.76rem;
   color: var(--gold);
@@ -2067,7 +2105,8 @@ button {
   height: 42px;
   border-radius: 10px;
   object-fit: cover;
-  background: #fff;
+  background: rgba(244, 239, 230, 0.9);
+  filter: brightness(0.92) contrast(1.04);
   flex-shrink: 0;
 }
 
@@ -2147,6 +2186,27 @@ button {
   flex-shrink: 0;
 }
 
+.avatar-crop {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--border-gold);
+  flex-shrink: 0;
+  display: block;
+}
+
+.avatar-crop img {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center 10%;
+  transform: scale(1.38);
+  transform-origin: center 16%;
+}
+
 .voice-author strong {
   display: block;
   font-size: 0.9rem;
@@ -2178,6 +2238,7 @@ button {
   font-size: clamp(1.4rem, 2.3vw, 1.95rem);
   line-height: 1.22;
   color: var(--ink-primary);
+  text-wrap: balance;
 }
 
 .faq-list {
@@ -2259,6 +2320,7 @@ button {
 .contact-section {
   position: relative;
   overflow: hidden;
+  padding-top: clamp(5rem, 8.5vw, 7.2rem);
   border-top: 1px solid var(--border-subtle);
   background:
     radial-gradient(ellipse 60% 60% at 75% 50%, rgba(226, 184, 107, 0.12), transparent 65%),
@@ -3010,6 +3072,11 @@ button {
   .story-grid,
   .contact-stage {
     grid-template-columns: 1fr;
+  }
+
+  .story-collage {
+    position: relative;
+    top: auto;
   }
 
   .hero-visual {

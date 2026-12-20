@@ -529,8 +529,8 @@
     kissht: {
       org: 'KISSHT (ONEMI) · CO-FOUNDING PRODUCT ENGINE',
       year: '2014 – 2019',
-      title: 'Kissht 2.O, Scan & Pay POS Wallet & emi-fy AI',
-      summary: 'Co-founding team member who helped scale OnEMI into Kissht (now NSE-listed at ₹926 Cr IPO)—launching India’s first Scan & Pay POS credit wallet, Kissht 2.O (ET Now Best Lending Tech of the Year), and emi-fy ML/NLP scoring.',
+      title: 'Kissht 2.0, Scan & Pay POS Wallet & emi-fy AI',
+      summary: 'Co-founding team member who helped scale OnEMI into Kissht (now NSE-listed at ₹926 Cr IPO)—launching India’s first Scan & Pay POS credit wallet, Kissht 2.0 (ET Now Best Lending Tech of the Year), and emi-fy ML/NLP scoring.',
       metrics: ['ET Now Best Lending Tech', 'CB Insights Top 250', 'emi-fy NLP ML Engine', 'NSE IPO Alumni'],
       proofImg: 'assets/photos/et-now-bfsi-1.webp',
       proofTitle: 'ET Now BFSI Awards — Best Lending Tech (Kissht 2.0)',
@@ -539,7 +539,7 @@
       nodes: [
         { step: '01', name: 'Scan & Pay POS Wallet', tag: 'India’s 1st Retail BNPL', detail: 'Conceptualized India’s first Scan Now & Pay Later credit wallet for offline retail checkout, plus OEM tie-ups like Intex Technologies.' },
         { step: '02', name: 'emi-fy NLP Engine', tag: 'ML Credit Health', detail: 'Spearheaded an ML/NLP underwriting initiative analyzing digital footprints to assess financial health for high-ticket purchases.' },
-        { step: '03', name: 'Kissht 2.O Lending OS', tag: 'Award-Winning Core', detail: 'Launched Kissht 2.O unifying BNPL, line-based personal loans, and IRDAI-enabled insurance add-ons—winning ET Now Best Lending Tech.' },
+        { step: '03', name: 'Kissht 2.0 Lending OS', tag: 'Award-Winning Core', detail: 'Launched Kissht 2.0 unifying BNPL, line-based personal loans, and IRDAI-enabled insurance add-ons—winning ET Now Best Lending Tech.' },
         { step: '04', name: 'Play Store #14 Growth', tag: '0 → Self-Sustainable', detail: 'Scaled acquisition, SEO, and strategic distribution propelling Kissht to #14 in Finance on Google Play and CB Insights Top 250 Fintech.' }
       ]
     }
@@ -565,6 +565,7 @@
   const SIM_PROFILES = {
     prime: {
       system: 'firstmoney',
+      focusNode: 0,
       outcome: 'STP Approved · Zero Manual Touch · Healthy Unit Economics',
       isBlocked: false,
       nodeStates: ['sim-passed', 'sim-passed', 'sim-passed', 'sim-passed'],
@@ -574,6 +575,7 @@
     },
     fraud: {
       system: 'fraud-rail',
+      focusNode: 1,
       outcome: 'Intercepted at Stage 02 · ₹0 Leakage · Portfolio Protected',
       isBlocked: true,
       nodeStates: ['sim-passed', 'sim-blocked', 'sim-sealed', 'sim-sealed'],
@@ -583,12 +585,33 @@
     },
     xsell: {
       system: 'abfl',
+      focusNode: 0,
       outcome: 'KYC & NACH Reused · Lower CAC · Instant Cross-Sell',
       isBlocked: false,
       nodeStates: ['sim-fast', 'sim-fast', 'sim-fast', 'sim-passed'],
       nodeBadges: ['Pre-Qualified', 'KYC Reused', 'NACH Active', 'Top-Up Live'],
       inspectorTag: 'Lifecycle Growth · Cohort Cross-Sell & Reusable NACH',
       inspectorDetail: 'Returning cohort customer skips repeat KYC uploads and mandate registration via modular KYC and reusable NACH rails—maximizing conversion and lifetime P&L margin.'
+    },
+    'msme-mf': {
+      system: 'msme-mf',
+      focusNode: 0,
+      outcome: 'Secured & SME Credit · Audit-Ready Modular Spine',
+      isBlocked: false,
+      nodeStates: ['sim-fast', 'sim-passed', 'sim-passed', 'sim-passed'],
+      nodeBadges: ['Lien Verified', 'LTV Priced', 'Audit Ready', 'Self-Serve'],
+      inspectorTag: 'Multi-Product Expansion · MF & MSME Lending',
+      inspectorDetail: 'Paperless mutual-fund lien discovery and automated MSME cashflow underwriting built on shared KYC, AML, and CERSAI rails.'
+    },
+    kissht: {
+      system: 'kissht',
+      focusNode: 0,
+      outcome: 'ET Now Best Lending Tech · CB Insights Global Top 250',
+      isBlocked: false,
+      nodeStates: ['sim-fast', 'sim-fast', 'sim-passed', 'sim-passed'],
+      nodeBadges: ['POS Live', 'AI Scored', 'Award Core', 'Rank #14'],
+      inspectorTag: 'Co-Founding Scale · Kissht 2.0 & emi-fy AI',
+      inspectorDetail: 'India’s first Scan & Pay POS credit wallet, emi-fy ML/NLP digital footprint underwriting, and Kissht 2.0 Lending OS driving #14 Play Store Finance scale.'
     }
   };
 
@@ -613,6 +636,7 @@
     const nodeBtns = Array.from(pipelineEl.querySelectorAll('.iso-node'));
     nodeBtns.forEach((btn, idx) => {
       btn.classList.remove('sim-passed', 'sim-blocked', 'sim-sealed', 'sim-fast');
+      btn.classList.toggle('is-selected', idx === (sim.focusNode ?? 0));
       const cls = sim.nodeStates[idx];
       if (cls) btn.classList.add(cls);
       let badge = btn.querySelector('.iso-status-chip');
@@ -673,7 +697,15 @@
     if (keepSim) {
       applySimOverlay(activeSimMode);
     } else {
-      const defaultMode = key === 'fraud-rail' ? 'fraud' : key === 'abfl' ? 'xsell' : 'prime';
+      const defaultMode = key === 'fraud-rail'
+        ? 'fraud'
+        : key === 'abfl'
+          ? 'xsell'
+          : key === 'msme-mf'
+            ? 'msme-mf'
+            : key === 'kissht'
+              ? 'kissht'
+              : 'prime';
       applySimOverlay(defaultMode);
     }
   }
@@ -1008,6 +1040,10 @@
     isFlipped = !isFlipped;
     metalCard.classList.toggle('is-flipped', isFlipped);
     metalCard.setAttribute('aria-pressed', String(isFlipped));
+    if (flipBtn) {
+      const lbl = flipBtn.querySelector('span');
+      if (lbl) lbl.textContent = isFlipped ? 'Show Front' : 'Turn Card Over';
+    }
     if (!isFlipped) {
       metalCard.style.transform = '';
     } else {
